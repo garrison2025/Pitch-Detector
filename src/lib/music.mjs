@@ -74,3 +74,19 @@ export function stableNoteEvents(frames,minVoiced=.3,maxGap=.3){
  run.last=f.time;run.end=Math.max(run.end,f.time+f.dt);run.voiced+=f.dt;run.corrected||=!!f.corrected;
  }flush();return out;
 }
+
+// Display-only linear Hz axis, based on the visible measured values.
+export function frequencyAxis(values,reference=440,span=1){
+ const valid=values.filter(v=>Number.isFinite(v)&&v>0),fallback=Number.isFinite(reference)&&reference>0?reference:440;
+ const lo=valid.length?Math.min(...valid):fallback,hi=valid.length?Math.max(...valid):fallback,center=(lo+hi)/2;
+ const half=Math.max((hi-lo)*.6,center*.08,5)*([.5,1,2].includes(span)?span:1);
+ return {min:Math.max(0,center-half),max:center+half};
+}
+// Select one channel by mean square power, never mix channels. Ties choose the first.
+export function chooseAudioChannel(channels,choice='auto'){
+ if(!Array.isArray(channels)||!channels.length)throw Error('No decoded audio channels');
+ if(choice!=='auto'){const i=Number(choice);if(!Number.isInteger(i)||i<0||i>=channels.length)throw Error('Selected channel unavailable');return i}
+ let best=0,power=-1;
+ for(let i=0;i<channels.length;i++){const x=channels[i];let sum=0;for(let j=0;j<x.length;j++){const v=x[j];if(Number.isFinite(v))sum+=v*v}const mean=sum/Math.max(1,x.length);if(mean>power){best=i;power=mean}}
+ return best;
+}

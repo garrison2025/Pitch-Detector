@@ -101,3 +101,6 @@ Added interactive octave keyboard, note presets, piano metadata, period, numeric
 
 ## V1.6 C12 — 2026-12-12
 Static route-task review and fresh grouped search spot checks documented in V1.6-KEYWORD-TASK-REVIEW.md. All source statuses preserved, no claim of per-keyword SERP verification or rankings. Automated 11 feature group presence/intent gate added to existing audit, no production index policy changes. Integrated live 48896151755 PASS; full browser CI and new static audit pending at inspection.
+
+## V1.7 E01–E03
+Linear Hz trace, selected-channel file analysis and playback speed on existing tool routes; copy updated to distinguish selected measurement channel from original playback mix. No keyword status or route changes. New CI pending.

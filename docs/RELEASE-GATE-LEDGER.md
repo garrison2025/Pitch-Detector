@@ -105,3 +105,6 @@ Task ownership review completed, new static feature audit pending; integrated 66
 
 ## 2026-12-12 proportionate release decision
 Latest tested 98ff864, quality 48898301359 PASS (14 unit / 43 browser), including voice entry/cancel and track release. Last app revision 9a90bec live 48897582757 PASS. Owner declined manual standard-audio testing; project-specific policy RELEASE-POLICY.md supersedes previous mandatory physical/competitor gate language. Preserve unmeasured results as NOT_TESTED; no professional certification. Material defects and automated safety/privacy/function/SEO gates remain blocking. Formal visual decision, commercial GO/exception, domain and release authorization separate. No new features, index or ads.
+
+## V1.7 E01–E03
+Added display-only Hz axis, channel selection/provenance and native slower playback. New stereo/plot/rate regressions pending. Retain proportionate release policy; no owner manual testing.
