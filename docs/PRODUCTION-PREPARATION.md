@@ -12,3 +12,6 @@ Five core tools plus six informational routes candidate for self-referencing HTT
 5. Ads separately gated: publisher authorization, consent/privacy and audio isolation. No third-party scripts on capture origin without review.
 ## Reproduce
 npm ci; npm run check; npm run build; npm run audit; node tools/release-rehearsal.mjs; node tools/dependency-review.mjs. Monthly maintenance plus existing push checks. No external runtime dependency.
+
+## Physical-device handoff
+Follow [PHYSICAL-DEVICE-ACCEPTANCE.md](PHYSICAL-DEVICE-ACCEPTANCE.md), with the blank evidence CSV. Current application layout 9a90bec verified live; one new test assertion fixed in subsequent revision, rerun pending. No production authorization.

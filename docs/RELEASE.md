@@ -17,3 +17,8 @@
 
 ## V1.6 consolidated scope
 C01–C12 main fixture and static acceptance evidence complete on b7b59b7. Original F/A hardware and independent visual acceptance remains open. Visual inspection of actual integrated screenshot artifact 16581180561 found voice reading entry buried below instrument and long mobile pages. Voice reading now task-first, new regression pending. Do not add features solely to increase keyword count. Other known limits: native playback alignment approximate, timed reading summary tab only, guided range first stable comfortable candidate, no multi-source detection. No production approval.
+
+## 2026-12-12 release handoff
+9a90bec live 48897582757 PASS. Quality 48897582771: 14 unit / 42 existing browser groups passed; added first-screen/cancel group timed out at waiting for generic Stopped, while actual cancel handler sets Reading test cancelled. New test asserts explicit message, stopped capture state, released tracks, enabled restart and no saveable result; rerun pending. PR #1 closed as superseded (not merged); branch preserved. Added physical-device checklist and blank evidence CSV based on original A04/A06/A07/A08/A09/A10/A11/A12. All physical/device, independent visual, comparative and production gates remain open. No production changes.
+
+See [physical-device acceptance](PHYSICAL-DEVICE-ACCEPTANCE.md) and [blank evidence template](physical-device-evidence-template.csv).

@@ -99,3 +99,6 @@ PR #1 eb17194 14 unit / 40 browser groups PASS 48768480902. Main independent ani
 
 ## C12 — 2026-12-12
 Task ownership review completed, new static feature audit pending; integrated 66ab8d7 live PASS 48896151755, combined browser run 48896151846 not final at inspection. No blanket pass or production GO. See V1.6-KEYWORD-TASK-REVIEW.md.
+
+## 2026-12-12 release handoff
+9a90bec live 48897582757 PASS. Quality 48897582771: 14 unit / 42 existing browser groups passed; added first-screen/cancel group timed out at waiting for generic Stopped, while actual cancel handler sets Reading test cancelled. New test asserts explicit message, stopped capture state, released tracks, enabled restart and no saveable result; rerun pending. PR #1 closed as superseded (not merged); branch preserved. Added physical-device checklist and blank evidence CSV based on original A04/A06/A07/A08/A09/A10/A11/A12. All physical/device, independent visual, comparative and production gates remain open. No production changes.

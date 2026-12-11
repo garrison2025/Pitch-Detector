@@ -1,0 +1,1 @@
+run_id,gate,tool_or_competitor,build_or_url,test_date,platform,browser_version,mic_category,environment,window_samples,a4_hz,input_fixture_id,expected_hz,truth_windows,valid_windows,within_5c,within_10c,octave_errors,latency_samples,missed_transitions,median_ms,p95_ms,timing_resolution_ms,status,evidence_reference,reason,reviewer
