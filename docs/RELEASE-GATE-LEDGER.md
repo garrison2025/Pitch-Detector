@@ -1,0 +1,35 @@
+# Release gate ledger — V1.2 / V1.3 reconciliation
+2026-12-11. Source: chenmu2024/Traffic-Site-Playbook research/2026-12-11-pitch-detector-complete-build-plan-v1.2.md. This ledger distinguishes implementation, fixture evidence and real-device verification. Not a signed release approval.
+| ID | Current implementation and evidence | Outstanding |
+|---|---|---|
+| F01 | Broad-range detection without sex/type selection | Optional low/mid/high hints and adaptive search not complete |
+| F02 | Candidate periods, raw values, explicit interval octave correction and restore | Harmonic ambiguity / candidate-specific interval selection, real octave jumps |
+| F03 | 2-second calibration and rejection logic | Contamination and physical noise tests |
+| F04 | Device selection and release logic | Actual hardware switch and disconnect tests |
+| F05 | Rate, clipping, dBFS, device report | Real-device verification |
+| F06 | Three window sizes, 432 noise fixture cases | Smoothing policy and end-to-end latency |
+| F07 | Hold displayed note, true raw frames | Dedicated lifecycle assertions |
+| F08 | Select target, reference tone, observed-key marker | New marker test pending; real touch/audio review |
+| F09 | Four tolerances and exact boundary unit tests | Real source feedback |
+| F10 | Valid time and separate coverage / hit rate | Extended capture/dropout testing |
+| F11 | Independent endpoints, invalid range, manual selection | Real singers and comfort workflow |
+| F12 | Relative start comparison, selected interval, restore/export | Target-sequence alignment, deeper zoom UX |
+| F13 | Timed single-note practice and scores | Sustained-note stability metric |
+| F14 | Range-bounded major scale, invalid range recovery | Real singing UX |
+| F15 | Random ascending interval quiz | Direction/difficulty/seed selection |
+| F16 | Weakest-note suggestion from 3 eligible saved exercises | Dedicated fixture review, comparable settings |
+| F17 | Local IndexedDB save/delete/export/import | Import roundtrip and quota failure tests |
+| F18 | New printable snapshot, source/units/coverage/parameters; CSV and PNG already verified | Actual print/PDF clipping and physical device validation; algorithm build revision labeling |
+| A01 | Unit test passes | More malformed inputs if needed |
+| A02 | 60 clean fixtures plus 432 SNR fixtures | Multi-amplitude/window sweep and complete target grid |
+| A03 | Harmonics/missing fundamental/noise/DC/silence | Dual-tone limitations, clipping, calibration, vibrato and glide fixtures |
+| A04 | Clean fixture results 60/60 within 5c | Representative real-world ground truth |
+| A05 | Formula and virtual microphone practice tests | Reference audio timing and interrupted recording |
+| A06 | Mock denial, virtual mic, pause/stop, discard/reset | 10-minute / 30-cycle test and physical unplug/interrupt |
+| A07 | Local WAV and PNG verified | Corrupt, oversized, cancel and mobile memory |
+| A08 | Virtual endpoint capture and range-bound training tests | Real-device comfortable-range test |
+| A09 | Save/compare/export/delete verified | Import edge cases, quota, actual printing |
+| A10 | Headless Chromium/Firefox/WebKit fixture tests | Physical Windows/macOS/iOS/Android microphones, latency |
+| A11 | Static SEO, 4 viewport widths, preview privacy headers | Independent visual approval, 360/1024px, real accessibility, performance, network audit, production canonical/sitemap/ads |
+| A12 | Competitor function research only | Same-input comparisons NOT_TESTED |
+Production domain not provided. Preview noindex remains. Ad integration and business validation unchanged. Do not infer complete V1.2 acceptance from CI success. 
