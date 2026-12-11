@@ -1,0 +1,42 @@
+name: Isolated Astro security upgrade review
+on:
+  push:
+    branches: [security/astro-7-5-review]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inspect candidate and generate exact lock
+        run: |
+          npm view astro@7.5.0 version engines --json
+          npm pkg set devDependencies.astro=7.5.0
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+      - run: node tools/dependency-review.mjs
+      - run: npm run check
+      - run: npm run build
+      - run: npm run audit
+      - run: node tools/release-rehearsal.mjs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-lock-and-evidence
+          path: |
+            package.json
+            package-lock.json
+            release-evidence/
+            browser-evidence/results.json
+          retention-days: 7
