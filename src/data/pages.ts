@@ -261,7 +261,7 @@ export const pages = [
       ],
       [
         "Analyze an Audio File",
-        "Select a local single-voice or single-instrument file for pitch analysis. The decoder reads the first channel and accepts formats supported by your browser, subject to displayed limits. The file stays local; no server upload is required. Recording and download are explicit actions."
+        "Select a local single-voice or single-instrument file for pitch analysis. The decoder reads the first channel and accepts formats supported by your browser, subject to displayed limits. The file stays local; no server upload is required. After successful decoding, supported native playback shows a first-channel waveform and a shared browser-time cursor on the pitch trace. Seek to a time or play and loop a selected interval; stable note events summarize consecutive estimated notes, not a transcription. Playback uses the original file, which may contain other channels. Synchronization is approximate and disabled if native and decoded durations differ substantially. Recording and download are explicit actions."
       ],
       [
         "Track Pitch Over Time",

@@ -84,3 +84,6 @@ Baseline fe83b293 passed 13 unit and 34 browser groups, SEO intent audit and liv
 
 ## C04/C05
 Timed reading and tab-only recent comparisons implemented. Capture time clipped to scheduled window, insufficient voiced time rejected for comparison, interrupted tests not retained, explicit export and clear. Unit/CI and physical validation remain pending. No new runtime dependencies.
+
+## V1.6 analyzer playback
+Prior a41be4d passed 13 unit / 37 browser groups (48759692376), live 48759692907. Local file playback/waveform/time cursor, loop and stable note events added; new unit and browser fixture tests pending, physical-device accuracy and codec sync not certified. Object URL and interval cleanup on fresh capture/discard/pagehide. Original 50 MB / 300 s / decoded-memory checks retained; decode-before-limit remains open.

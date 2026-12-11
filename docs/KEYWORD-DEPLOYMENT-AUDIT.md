@@ -86,3 +86,6 @@ Added guided low/high confirmation and retry, explicit selected range to practic
 
 ## V1.6 C04/C05
 Timed standardized original reading, P10/P90 and explicitly retained recent three local summaries with matching-settings group and CSV. Supports voice Hz, voice frequency and voice pitch comparison intent without demographic scores or new pages. Engineering minimum sample threshold, not validated medical standard. New QA pending; preview protection retained.
+
+## V1.6 C06/C11
+Added file playback, first-channel waveform, synchronized browser-time cursor, selected interval playback/loop, stable measured note events and CSV to existing /voice-pitch-analyzer/. Scope remains vocal pitch monitor / local file analysis, not transcription or polyphonic correction. No SEO route changes; no production indexing. New CI pending.

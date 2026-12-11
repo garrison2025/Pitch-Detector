@@ -63,3 +63,14 @@ export function comparisonAnchor(current,saved,kind='start',target=440){
 
 // Clip an estimated captured frame interval to the scheduled practice window.
 export function practiceFrameOverlap(at,dt,duration){if(!Number.isFinite(at)||!Number.isFinite(dt)||!Number.isFinite(duration)||dt<=0||duration<=0)return 0;return Math.max(0,Math.min(at,duration)-Math.max(0,at-dt))}
+
+// Stable-note events describe sampled estimates, not transcription or physiological limits.
+export function stableNoteEvents(frames,minVoiced=.3,maxGap=.3){
+ const out=[];let run=null;
+ const flush=()=>{if(run&&run.voiced>=minVoiced)out.push({start:run.start,end:run.end,note:run.note,a4:run.a4,voiced:run.voiced,corrected:run.corrected});run=null};
+ for(const f of frames){const n=f.hz>0&&f.dt>0?midi(f.hz,f.a4):null;if(n===null||!Number.isFinite(n)||!Number.isFinite(f.time)){flush();continue}const rounded=Math.round(n);
+ if(run&&(run.note!==rounded||run.a4!==f.a4||f.time-run.last>maxGap||f.time<run.last))flush();
+ if(!run)run={start:f.time,end:f.time+f.dt,last:f.time,note:rounded,a4:f.a4,voiced:0,corrected:false};
+ run.last=f.time;run.end=Math.max(run.end,f.time+f.dt);run.voiced+=f.dt;run.corrected||=!!f.corrected;
+ }flush();return out;
+}
