@@ -7,6 +7,116 @@ export function getStaticPaths() {
 const {page}=Astro.props;
 const tool='kind' in page && page.kind!=='info';
 const title=page.title;
+const benchmark = [
+  {
+    "window": 2048,
+    "snr": 30,
+    "total": 36,
+    "valid": 36,
+    "within5": 36,
+    "within10": 36,
+    "octaveOffset": 0
+  },
+  {
+    "window": 2048,
+    "snr": 20,
+    "total": 36,
+    "valid": 36,
+    "within5": 31,
+    "within10": 35,
+    "octaveOffset": 0
+  },
+  {
+    "window": 2048,
+    "snr": 10,
+    "total": 36,
+    "valid": 36,
+    "within5": 9,
+    "within10": 17,
+    "octaveOffset": 0
+  },
+  {
+    "window": 2048,
+    "snr": 0,
+    "total": 36,
+    "valid": 0,
+    "within5": 0,
+    "within10": 0,
+    "octaveOffset": 0
+  },
+  {
+    "window": 4096,
+    "snr": 30,
+    "total": 36,
+    "valid": 36,
+    "within5": 36,
+    "within10": 36,
+    "octaveOffset": 0
+  },
+  {
+    "window": 4096,
+    "snr": 20,
+    "total": 36,
+    "valid": 36,
+    "within5": 32,
+    "within10": 35,
+    "octaveOffset": 0
+  },
+  {
+    "window": 4096,
+    "snr": 10,
+    "total": 36,
+    "valid": 36,
+    "within5": 14,
+    "within10": 17,
+    "octaveOffset": 0
+  },
+  {
+    "window": 4096,
+    "snr": 0,
+    "total": 36,
+    "valid": 0,
+    "within5": 0,
+    "within10": 0,
+    "octaveOffset": 0
+  },
+  {
+    "window": 8192,
+    "snr": 30,
+    "total": 36,
+    "valid": 36,
+    "within5": 36,
+    "within10": 36,
+    "octaveOffset": 0
+  },
+  {
+    "window": 8192,
+    "snr": 20,
+    "total": 36,
+    "valid": 36,
+    "within5": 34,
+    "within10": 36,
+    "octaveOffset": 0
+  },
+  {
+    "window": 8192,
+    "snr": 10,
+    "total": 36,
+    "valid": 36,
+    "within5": 17,
+    "within10": 23,
+    "octaveOffset": 0
+  },
+  {
+    "window": 8192,
+    "snr": 0,
+    "total": 36,
+    "valid": 0,
+    "within5": 0,
+    "within10": 0,
+    "octaveOffset": 0
+  }
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +127,10 @@ const title=page.title;
 <meta name="description" content={page.desc} />
 <meta name="robots" content="noindex, follow" />
 <meta name="theme-color" content="#11171d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={page.desc} />
+<meta name="twitter:card" content="summary" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/studio.css" />
 </head>
@@ -33,6 +147,7 @@ const title=page.title;
  {tool && 'sections' in page && <div class="reading-guide"><div><span class="eyebrow">FIELD GUIDE</span><h2>Use the tool with confidence</h2></div>{page.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}</div>}
  {tool && 'faq' in page && <section class="faq"><span class="eyebrow">ANSWERS</span><h2>Frequently asked questions</h2>{page.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>}
  {!tool && 'body' in page && <article class="subpanel"><p>{page.body}</p>{page.slug==='contact'&&<p><a href="https://github.com/garrison2025/Pitch-Detector/issues">Repository issue tracker</a></p>}</article>}
+ {page.slug==='methodology'&&<section class="subpanel"><span class="eyebrow">REPRODUCIBLE EVIDENCE</span><h2>Pitch detection accuracy under synthetic noise</h2><p>On December 11, 2026 the original NSDF detector was evaluated on 432 generated sine-wave and seeded uniform-noise combinations. Each row contains 36 cases: two sample rates (44.1 and 48 kHz), six frequencies (65.406, 110, 220, 440, 880 and 1,568 Hz), and three noise seeds. Threshold: 0.78 clarity; default noise gate: −55 dBFS.</p><div class="benchmark-table"><table><thead><tr><th scope="col">Window</th><th scope="col">Nominal SNR (dB)</th><th scope="col">Detected</th><th scope="col">Within 5 cents</th><th scope="col">Within 10 cents</th></tr></thead><tbody>{benchmark.map(r=><tr><td>{r.window}</td><td>{r.snr}</td><td>{r.valid}/36</td><td>{r.within5}/36</td><td>{r.within10}/36</td></tr>)}</tbody></table></div><p class="benchmark-note">All denominators include rejected inputs. No near-octave errors were observed among detected cases in this fixture set. At 0 dB every case was rejected, and at 10 dB accuracy declined substantially. SNR is nominal based on generated amplitudes, not an acoustic room measurement. These results are not a guarantee of human-voice accuracy or physical-device latency.</p><div class="inline"><a href="/assets/pitch-noise-benchmark.csv" download>Download benchmark CSV</a><a href="https://github.com/garrison2025/Pitch-Detector/actions/runs/48736123311">Test run</a><a href="https://github.com/garrison2025/Pitch-Detector/blob/0937c34967f80c9d048416f54016e4c87d81c278/tests/music.test.mjs">Reproduce the test</a></div></section>}
  {tool && <section class="related"><span class="eyebrow">CONTINUE EXPLORING</span><h2>Related acoustic tools</h2><div>{pages.filter(p=>p.slug!==page.slug).map(p=><a href={p.slug?'/'+p.slug+'/':'/'}><strong>{p.nav}</strong><span>{p.desc}</span><b aria-hidden="true">↗</b></a>)}</div></section>}
 </main>
 <footer><a class="brand" href="/">Voice Observatory</a><span>Independent preview · single-note analysis</span><nav aria-label="Site information">{support.map(p=><a href={'/'+p.slug+'/'}>{p.h1==='About Voice Observatory'?'About':p.slug.charAt(0).toUpperCase()+p.slug.slice(1)}</a>)}</nav></footer>

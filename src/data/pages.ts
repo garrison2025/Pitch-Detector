@@ -26,7 +26,7 @@ export const pages = [
       ],
       [
         "Accuracy and Microphone Troubleshooting",
-        "Use a quiet room, a steady sound and a comfortable distance from your microphone. Low signal or uncertain periodicity is shown as unavailable rather than as a guessed note. Browser permissions and device settings affect results."
+        "Use a quiet room, a steady sound and a comfortable distance from your microphone. If the pitch finder struggles with a low note, switch to Stable mode, which uses a longer analysis window. Low signal or uncertain periodicity is shown as unavailable rather than as a guessed note. Browser permissions and device settings affect results. The methodology page reports synthetic noise tests and their limitations."
       ]
     ],
     "faq": [
@@ -71,7 +71,7 @@ export const pages = [
       ],
       [
         "Vocal Range Chart",
-        "The keyboard highlights the span between your selected notes. Reference tones can help you identify endpoints."
+        "The chromatic range keyboard highlights the span between your selected low and high notes. Reference tones can help you identify endpoints. For example, C3 to C5 covers 24 semitones, or two octaves. A default example is not a measured result."
       ],
       [
         "Compare Common Voice Types",
@@ -226,7 +226,7 @@ export const pages = [
       ],
       [
         "Track Pitch Over Time",
-        "Switch between a musical-note scale and target error, select the display window, and inspect recorded frames."
+        "Switch between a musical-note scale and target error, select the display window, and inspect recorded frames. After stopping the vocal pitch monitor, choose an exact time interval to calculate its median frequency, captured-frame coverage and median target error. Manual octave corrections are labeled and preserve original frequencies."
       ],
       [
         "Compare and Export Sessions",
