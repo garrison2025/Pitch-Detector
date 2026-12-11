@@ -14,7 +14,7 @@ export const pages = [
       ],
       [
         "Find a Musical Note by Sound",
-        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note; copy the measured result or export session frames."
+        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note; export session frames. A note finder by voice works on one pitched sound at a time, not a melody transcription or a visual score reader."
       ],
       [
         "What Note Am I Singing?",
@@ -22,7 +22,7 @@ export const pages = [
       ],
       [
         "Check Your Pitch Against a Target",
-        "Use the voice pitch test to compare a single note against a chosen reference. A positive target error means sharp relative to the target and a negative error means flat. A 1,200-cent error is an octave. This pitch checker gives measurement feedback; it does not automatically tune, shift or repair the recording."
+        "Use the voice pitch test to compare a single note against a chosen reference. A positive target error means sharp relative to the target and a negative error means flat. A 1,200-cent error is an octave. This pitch checker gives measurement feedback; it does not automatically tune, shift or repair the recording. As a microphone frequency detector it reports a periodic fundamental, not an arbitrary frequency spectrum, radio signal or noise frequency."
       ],
       [
         "Accuracy and Microphone Troubleshooting",
@@ -74,7 +74,7 @@ export const pages = [
       ],
       [
         "Vocal Range Calculator",
-        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. A default example is not your measured range."
+        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. The endpoint frequency summary also shows the selected notes in Hz at the current A4 reference. A default example is not your measured range."
       ],
       [
         "Vocal Range Chart",
@@ -130,7 +130,7 @@ export const pages = [
     "sections": [
       [
         "Music Note Frequency Table",
-        "The music note frequency chart lists equal-tempered notes from C0 to B8. Each row identifies the note, octave, MIDI number and frequency in hertz. Use the octave filter, print the table or download the selected rows as CSV. A note name without an octave is ambiguous: A3 is 220 Hz, A4 is 440 Hz and A5 is 880 Hz at the default reference."
+        "The music note frequency chart lists equal-tempered notes from C0 to B8. Each row identifies the note, octave, MIDI number and frequency in hertz. Use the note-name and octave filters together to find a single pitch or compare the same pitch class across octaves; print the table or download the selected rows as CSV. A note name without an octave is ambiguous: A3 is 220 Hz, A4 is 440 Hz and A5 is 880 Hz at the default reference. To find the frequency of E, F, G or B-flat, choose that pitch class, then the octave. For example E3 is 164.814 Hz, E4 is 329.628 Hz and E5 is 659.255 Hz."
       ],
       [
         "Note to Frequency Calculator",
@@ -138,7 +138,7 @@ export const pages = [
       ],
       [
         "Frequency to Note Converter",
-        "Enter a positive frequency to use the Hz to note converter. The tool returns the nearest MIDI note and its cents offset in twelve-tone equal temperament. At A4 = 440 Hz, 128 Hz is nearest C3 (about −37.6 cents). The result is a mathematical conversion, not a microphone measurement."
+        "Enter a positive frequency to use the Hz to note converter. The tool returns the nearest MIDI note and its cents offset in twelve-tone equal temperament. At A4 = 440 Hz, 128 Hz is nearest C3 (about −37.6 cents). The result includes the nearest note's reference frequency as well as its cents offset. It is a mathematical conversion, not a microphone measurement."
       ],
       [
         "Piano Note Frequencies",
@@ -202,7 +202,7 @@ export const pages = [
       ],
       [
         "Understanding Fundamental Frequency",
-        "When asking what frequency is human voice, distinguish the fundamental from its harmonics, formants and unvoiced sounds. Fundamental frequency changes with intonation and context. A voice octave range measured while speaking is different from a comfortable singing range. A digital input level in dBFS is not a calibrated sound pressure level."
+        "When asking what frequency is human voice, distinguish the fundamental from its harmonics, formants and unvoiced sounds. Fundamental frequency changes with intonation and context. A voice octave range measured while speaking is different from a comfortable singing range. Compare voiced frequency in Hz under similar reading conditions, rather than treating a single low reading as a permanent voice-depth score. A digital input level in dBFS is not a calibrated sound pressure level."
       ]
     ],
     "faq": [
@@ -257,7 +257,7 @@ export const pages = [
       ],
       [
         "Compare and Export Sessions",
-        "Save a session explicitly to your browser, then select it to compare by relative time. The pitch recorder can export measurements as CSV and the plot as PNG, while JSON backup preserves the local archive. The comparison applies the current target; compare sessions recorded with similar settings."
+        "Save a session explicitly to your browser, then select it to compare by session start, the first matching recorded target, or a manual time offset. The display-only median filter can reduce isolated jitter without changing exported measurements or scoring. The pitch recorder can export measurements as CSV and the plot as PNG, while JSON backup preserves the local archive. The comparison applies the current target; compare sessions recorded with similar settings."
       ]
     ],
     "faq": [

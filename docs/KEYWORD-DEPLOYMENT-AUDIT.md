@@ -21,3 +21,44 @@ Exact-phrase diagnostic compares normalized title, H1, description, headings, bo
 - Voice type/deep voice terms are reference only: range or F0 is not a comprehensive classification. Ambiguous frequency names require octave and tuning context. Mixed-intent terms remain for US SERP verification. Highest note game does not match safe comfortable-range training; do not target. Conditional page remains noindex.
 - Actual static page schema WebApplication, without fake ratings/prices/claims; contextual task links and unique guide anchors. Production canonical, sitemap, host redirects and GSC remain gated until owner provides verified custom domain and release authorization. Preview meta and HTTP noindex retained. 
 - Prior UI/QA run 48736601783 completed success, 6 unit and 16 browser test groups. This change needs fresh CI. Real hardware, final visual approval and precise SERP validation still open.
+
+## Second-pass keyword/task review (2026-12-11)
+Re-read original matrix in full: 865 distinct 24-field records, 493 MAP + 7 CONDITIONAL + 145 DEFER + 220 EXCLUDE. Every planned record assigned a mutually exclusive second-pass scope flag from its source reason and note-query wording; these flags do not overwrite V1.3 or reproduce the earlier 73 mixed flag exactly. The counts are aggregate, not a fixed-US SERP review.
+
+```
+{
+  "/": {
+    "task": 117,
+    "weak-source": 8,
+    "hold-intent": 5
+  },
+  "/note-frequency-chart/": {
+    "task": 134,
+    "octave-context": 37,
+    "weak-source": 1,
+    "hold-intent": 4
+  },
+  "/pitch-matching-test/": {
+    "conditional": 6,
+    "exclude-game": 1
+  },
+  "/vocal-range-test/": {
+    "task": 96,
+    "reference-only": 19,
+    "hold-intent": 10,
+    "weak-source": 11
+  },
+  "/voice-hz-test/": {
+    "task": 19,
+    "reference-only": 11,
+    "weak-source": 2
+  },
+  "/voice-pitch-analyzer/": {
+    "task": 14,
+    "hold-intent": 3,
+    "weak-source": 2
+  }
+}
+```
+
+Public search spot checks support note-name/octave lookup (themiddlec.com/tools/piano-key-finder, pitchhero.app/learn/note-frequency-chart-hz/), periodic microphone frequency identification (onetask.tools/media/frequency-detector/), range calculation with voice-type overlap (piano.org/tools/vocal-range-test/), live tracking (pitchdiagram.com), and distinct listen/sing practice (labs.llc/sing/ear/, rontersound.com/audio-tools-for-musicians/sing-the-note/). Not a fixed-US Google Top10 capture; mixed, weak-source and conditional terms remain subject to intent verification. No new indexable URLs. Highest-note game is not targeted. Added real pitch-class plus octave filtering, filtered CSV, nearest-note frequency, and calibrated range endpoint Hz. Expanded task copy on actual behavior and limitations. New tests pending. Private matrix not published; no change to noindex or ads.
