@@ -26,3 +26,21 @@ export function detect(samples,rate,{min=55,max=2000,threshold=.78,gate=-55}={})
 
 // Near an octave relative to a chosen target; does not diagnose an algorithm error.
 export function octaveOffset(error,tolerance=50){if(!Number.isFinite(error))return 0;const n=Math.round(error/1200);return n!==0&&Math.abs(error-n*1200)<=tolerance?n:0}
+
+export function recommendWindow(frequency,rate=48000,mode=8192,hint='auto'){
+ const base=[2048,4096,8192].includes(mode)?mode:8192;
+ const f=({low:70,mid:150,high:350})[hint]??frequency;
+ if(!Number.isFinite(f)||f<=0||!Number.isFinite(rate)||rate<=0)return base;
+ const need=Math.ceil(rate*5/f);return Math.max(base,need>4096?8192:need>2048?4096:2048);
+}
+export function pitchStability(frames,target){
+ if(!Number.isFinite(target)||target<=0)return null;let w=0,mean=0,m2=0,n=0;
+ for(const x of frames){if(!Number.isFinite(x.hz)||x.hz<=0||!Number.isFinite(x.dt)||x.dt<=0)continue;const c=cents(x.hz,target);if(c===null)continue;const next=w+x.dt,d=c-mean;mean+=x.dt*d/next;m2+=x.dt*d*(c-mean);w=next;n++}
+ return n>=3&&w>=.3?{sd:Math.sqrt(Math.max(0,m2/w)),mean,validSeconds:w}:null;
+}
+export function intervalQuestion({low,high,max=12,direction='up',seed=1,index=0}){
+ if(!Number.isInteger(low)||!Number.isInteger(high)||low<0||high>127||high<=low||!Number.isInteger(max)||max<1||max>12||!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(index)||index<0||index>1000000||!['up','down','both'].includes(direction))return null;
+ let state=(seed^Math.imul(index+1,0x9e3779b1))>>>0;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+ const semitones=1+Math.floor(random()*Math.min(max,high-low)),root=low+Math.floor(random()*(high-low-semitones+1));const down=direction==='down'||direction==='both'&&random()<.5;
+ return {first:down?root+semitones:root,second:down?root:root+semitones,semitones,direction:down?'down':'up'};
+}

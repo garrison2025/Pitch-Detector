@@ -33,3 +33,6 @@
 | A11 | Static SEO, 4 viewport widths, preview privacy headers | Independent visual approval, 360/1024px, real accessibility, performance, network audit, production canonical/sitemap/ads |
 | A12 | Competitor function research only | Same-input comparisons NOT_TESTED |
 Production domain not provided. Preview noindex remains. Ad integration and business validation unchanged. Do not infer complete V1.2 acceptance from CI success. 
+
+## Follow-up implementation
+F01: full-range search retained, optional register hint and adaptive live/demo window recommendation (five periods, bounded 2048/4096/8192); file window chosen once from hint. F13: duration-weighted standard deviation of pitch cents from completed practice, N/A below 3 valid frames or 0.3 s, no changes to scoring. F15: ascending/descending/mixed, difficulty cap and deterministic seed/index generator. New unit and browser tests added; no PASS claim until current CI completes. Real hardware, broader harmonic ambiguity, target-sequence alignment, archive and long-run stress tests remain open.
