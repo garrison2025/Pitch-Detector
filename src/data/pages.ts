@@ -367,7 +367,7 @@ export const support = [
     "slug": "privacy",
     "h1": "Privacy",
     "desc": "How this preview handles microphone audio and local data.",
-    "body": "Microphone access is requested only after a user action. Audio and files are analyzed on your device; this preview contains no advertising, analytics or audio upload endpoint. Explicitly saved session measurements remain in browser storage until deleted. Optional audio recordings remain in memory unless you download them. Hosting providers may process ordinary request logs. Clearing browser data removes local session data."
+    "body": "Microphone access is requested only after a user action. Audio and files are analyzed on your device; this preview contains no advertising, analytics or audio upload endpoint. Explicitly saved session measurements remain in browser storage until deleted. Optional audio recordings remain in memory unless you download them. Use Discard recording or Reset to clear the in-page recording; downloaded files are not removed. Hosting providers may process ordinary request logs. Clearing browser data removes local session data."
   },
   {
     "slug": "terms",
