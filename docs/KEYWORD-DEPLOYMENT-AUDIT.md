@@ -83,3 +83,6 @@ Exact deployed 4a297d56bd7c591607379deeacb1f30ee3c296e3, run 48755009068 PASS 13
 
 ## V1.6 competitor enhancement
 Added guided low/high confirmation and retry, explicit selected range to practice (C2–C6 bounds), detector measured Hz to converter, numeric fragment conversion link. Original matrix and 12 route inventory unchanged. C03 implemented, C08/C10 partial; new regression tests pending. No fixed-US SERP change, no index or ads. See V1.6-COMPETITOR-ENHANCEMENT.md.
+
+## V1.6 C04/C05
+Timed standardized original reading, P10/P90 and explicitly retained recent three local summaries with matching-settings group and CSV. Supports voice Hz, voice frequency and voice pitch comparison intent without demographic scores or new pages. Engineering minimum sample threshold, not validated medical standard. New QA pending; preview protection retained.

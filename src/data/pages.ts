@@ -202,11 +202,11 @@ export const pages = [
     "sections": [
       [
         "Measure Your Voice Frequency",
-        "Use the voice Hz test to measure the fundamental frequency of a speaking voice. Read a short sentence naturally or sustain a comfortable sound. The voice frequency test shows values in hertz and the valid voiced time. It is not a test of vocal health, identity or loudness."
+        "Use the voice Hz test to measure the fundamental frequency of a speaking voice. Read a short sentence naturally or sustain a comfortable sound. The voice frequency test shows values in hertz and the valid voiced time. For repeatable comparisons, use the 10, 15 or 30 second standardized reading test with the same passage, microphone position and room. Keep up to three eligible summaries in the current tab or export them as CSV. A result needs at least three seconds and 30% of scheduled time in valid voiced frames. It is not a test of vocal health, identity or loudness."
       ],
       [
         "Voice Frequency Distribution",
-        "The voice frequency analyzer reports the median and lower and upper quartiles of valid periodic frames. These describe the measured voice frequency range during the session, not the complete singing range of a person. Unvoiced consonants and uncertain frames do not contribute to the frequency distribution. The valid coverage and duration summary distinguish voiced from unvoiced or uncertain captured time; unsampled gaps are excluded, so this is not wall-clock coverage."
+        "The voice frequency analyzer reports the median, lower and upper quartiles, and 10th and 90th percentiles of valid periodic frames. The P10–P90 band describes the central portion of valid measured pitch, not an absolute vocal limit. These describe the measured voice frequency range during the session, not the complete singing range of a person. Unvoiced consonants and uncertain frames do not contribute to the frequency distribution. The valid coverage and duration summary distinguish voiced from unvoiced or uncertain captured time; unsampled gaps are excluded, so this is not wall-clock coverage."
       ],
       [
         "How Deep Is My Voice?",
