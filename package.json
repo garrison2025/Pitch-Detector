@@ -12,9 +12,11 @@
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "check": "node --check public/assets/app.mjs && node --check public/assets/music.mjs && node --check public/assets/pitch-worker.mjs && npm test",
-    "audit": "node tools/audit.mjs"
+    "audit": "node tools/audit.mjs",
+    "test:browser": "node tests/browser.mjs"
   },
   "devDependencies": {
-    "astro": "6.4.6"
+    "astro": "6.4.6",
+    "playwright": "1.58.2"
   }
 }

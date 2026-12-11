@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -19,12 +19,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install pinned build tool
-        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install build and test dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; else npm install --ignore-scripts --no-audit --no-fund; fi
       - run: npm run check
       - run: npm run build
       - run: npm run audit
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser checks with synthetic audio fixture
+        run: npm run test:browser
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: browser-evidence/
+          retention-days: 7
       - name: Upload preview build and dependency lock evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: preview-dist
