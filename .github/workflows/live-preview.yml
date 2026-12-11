@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/live-preview.yml'
       - 'tools/live-preview.mjs'
+      - 'public/assets/**'
+      - 'src/**'
+      - 'public/_headers'
+      - 'public/robots.txt'
 permissions:
   contents: read
 jobs:
