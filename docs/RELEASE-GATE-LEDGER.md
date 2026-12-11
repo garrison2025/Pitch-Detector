@@ -69,3 +69,6 @@ Baseline c5c39f8 passed 12 unit and 30 browser groups (48752844784); contaminate
 
 ## F07/F08 display and target clarity
 Baseline run 48753462623 passed 12 unit and 31 browser groups; live 48753462575 passed. Separate held display, observed nearest note, target Hz, and gauge semantics; homepage action transfers observed note to target without changing raw frames or plays nearest reference through existing stop-and-play flow. Test checks A4 hold while generated input moves to C5, target transfer and reset. New CI pending; physical audio timing remains unverified.
+
+## F10 / analyzer accounting follow-up
+Add captured-time breakdown and highest stable estimate, expose in voice and report; distinguish unsampled gaps, not a claim of continuous wall-clock coverage. Selected interval shows same durations and blocks edits while paused. New fixture test pending. A10 physical device latency and A12 competitor comparisons remain open.

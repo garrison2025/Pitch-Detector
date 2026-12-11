@@ -206,11 +206,11 @@ export const pages = [
       ],
       [
         "Voice Frequency Distribution",
-        "The voice frequency analyzer reports the median and lower and upper quartiles of valid periodic frames. These describe the measured voice frequency range during the session, not the complete singing range of a person. Unvoiced consonants and uncertain frames do not contribute to the frequency distribution."
+        "The voice frequency analyzer reports the median and lower and upper quartiles of valid periodic frames. These describe the measured voice frequency range during the session, not the complete singing range of a person. Unvoiced consonants and uncertain frames do not contribute to the frequency distribution. The valid coverage and duration summary distinguish voiced from unvoiced or uncertain captured time; unsampled gaps are excluded, so this is not wall-clock coverage."
       ],
       [
         "How Deep Is My Voice?",
-        "A deep voice test can be interpreted as a measurement of fundamental frequency: a lower measured frequency corresponds to lower pitch. There is no universal voice deepness score or objective attractiveness category. The lowest stable estimate is based on consecutive valid frames and does not establish a physiological limit."
+        "A deep voice test can be interpreted as a measurement of fundamental frequency: a lower measured frequency corresponds to lower pitch. There is no universal voice deepness score or objective attractiveness category. The lowest and highest stable estimates are based on consecutive valid frames of at least 0.3 seconds and do not establish physiological limits. Compare them with the median and quartiles, rather than judging your voice by a single frame."
       ],
       [
         "Understanding Fundamental Frequency",
@@ -265,7 +265,7 @@ export const pages = [
       ],
       [
         "Track Pitch Over Time",
-        "Use the pitch monitor window controls or stop the session and select a precise time interval. Inspect median frequency, captured-frame coverage and recorded-target error. Octave corrections are manual edits to the analysis, labeled as such; the original measured frequency is retained."
+        "Use the pitch monitor window controls or stop the session and select a precise time interval. Inspect median frequency, captured-frame coverage, voiced and uncertain captured duration, and recorded-target error. Stop (rather than pause) before editing or exporting a selected interval. Octave corrections are manual edits to the analysis, labeled as such; the original measured frequency is retained."
       ],
       [
         "Compare and Export Sessions",
