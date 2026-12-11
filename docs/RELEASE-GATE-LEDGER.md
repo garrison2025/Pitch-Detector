@@ -72,3 +72,6 @@ Baseline run 48753462623 passed 12 unit and 31 browser groups; live 48753462575 
 
 ## F10 / analyzer accounting follow-up
 Add captured-time breakdown and highest stable estimate, expose in voice and report; distinguish unsampled gaps, not a claim of continuous wall-clock coverage. Selected interval shows same durations and blocks edits while paused. New fixture test pending. A10 physical device latency and A12 competitor comparisons remain open.
+
+## F13/F14 timed practice follow-up
+Clip estimated frame intervals to practice window using sample timestamp, not worker result arrival; late results after exercise completion are not credited. Guard async permission request against changed target, exercise, duration, range or tuning. Completed score carries original parameters; fresh capture/reset clears UI. Added pure overlap boundary and browser permission-setting race regression. Tests pending. Physical reference audio timing still needs device validation. No index/ads changes.

@@ -60,3 +60,6 @@ export function comparisonAnchor(current,saved,kind='start',target=440){
  const find=data=>data.find(f=>f.target>0&&Math.abs(cents(f.target,target))<=25);
  const a=find(current),b=find(saved);return a&&b?a.time-b.time:null;
 }
+
+// Clip an estimated captured frame interval to the scheduled practice window.
+export function practiceFrameOverlap(at,dt,duration){if(!Number.isFinite(at)||!Number.isFinite(dt)||!Number.isFinite(duration)||dt<=0||duration<=0)return 0;return Math.max(0,Math.min(at,duration)-Math.max(0,at-dt))}

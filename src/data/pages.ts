@@ -328,7 +328,7 @@ export const pages = [
       ],
       [
         "Understand Your Results",
-        "Accuracy uses matching voiced time divided by valid voiced time. Coverage uses valid voiced time divided by the scheduled exercise duration. Overall hit rate uses matching voiced time divided by the full exercise duration. Low coverage can make a high accuracy percentage misleading."
+        "Accuracy uses matching voiced time divided by valid voiced time. Coverage uses valid voiced time divided by the scheduled exercise duration. Overall hit rate uses matching voiced time divided by the full exercise duration. Low coverage can make a high accuracy percentage misleading. Practice scoring uses captured frame durations clipped to the scheduled exercise window; missing samples are not credited. The completed score identifies the original note, duration, tolerance and tuning, even when you choose the next target."
       ]
     ],
     "faq": [
