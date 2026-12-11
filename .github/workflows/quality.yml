@@ -24,8 +24,8 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run audit
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Browser checks with synthetic audio fixture
         run: npm run test:browser
       - name: Upload browser evidence

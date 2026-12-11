@@ -11,8 +11,8 @@ export function score(frames,target,tolerance){let w=0,v=0,h=0;for(const x of fr
 function fft(re,im,inverse=false){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let len=2;len<=n;len*=2){let a=(inverse?2:-2)*Math.PI/len,wr0=Math.cos(a),wi0=Math.sin(a);for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let j=0;j<len/2;j++){let u=i+j,v=u+len/2,tr=re[v]*wr-im[v]*wi,ti=re[v]*wi+im[v]*wr;re[v]=re[u]-tr;im[v]=im[u]-ti;re[u]+=tr;im[u]+=ti;let next=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=next}}}if(inverse)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
 
 export function detect(samples,rate,{min=55,max=2000,threshold=.78,gate=-55}={}){
- const n=samples.length; if(n<256||!Number.isFinite(rate)||rate<=0)return {hz:0,clarity:0,db:-120,candidates:[],reason:"invalid"};
- let mean=0,peak=0;for(const x of samples){mean+=x;peak=Math.max(peak,Math.abs(x))}mean/=n;
+ const n=samples?.length||0; if(n<256||n>32768||!Number.isFinite(rate)||rate<=0||!Number.isFinite(min)||!Number.isFinite(max)||min<=0||max<=min||!Number.isFinite(threshold)||threshold<0||threshold>1||!Number.isFinite(gate))return {hz:0,clarity:0,db:-120,candidates:[],reason:"invalid"};
+ let mean=0,peak=0;for(const x of samples){if(!Number.isFinite(x))return {hz:0,clarity:0,db:-120,candidates:[],reason:"invalid sample"};mean+=x;peak=Math.max(peak,Math.abs(x))}mean/=n;
  let energy=new Float64Array(n+1),size=1;while(size<2*n)size*=2;let re=new Float64Array(size),im=new Float64Array(size);
  for(let i=0;i<n;i++){let x=samples[i]-mean;re[i]=x;energy[i+1]=energy[i]+x*x}
  const db=10*Math.log10(Math.max(1e-12,energy[n]/n));if(db<gate)return {hz:0,clarity:0,db,peak,candidates:[],reason:"low signal"};
@@ -23,3 +23,6 @@ export function detect(samples,rate,{min=55,max=2000,threshold=.78,gate=-55}={})
  let best=Math.max(0,...peaks.map(p=>p.clarity));const p=peaks.find(p=>p.clarity>=Math.max(threshold,best*.92));let candidates=peaks.filter(x=>x.clarity>=Math.max(threshold,best*.9)).slice(0,5);
  return {hz:p?.hz??0,clarity:p?.clarity??best,db,peak,candidates,reason:p?"valid":"uncertain"};
 }
+
+// Near an octave relative to a chosen target; does not diagnose an algorithm error.
+export function octaveOffset(error,tolerance=50){if(!Number.isFinite(error))return 0;const n=Math.round(error/1200);return n!==0&&Math.abs(error-n*1200)<=tolerance?n:0}
