@@ -1,0 +1,41 @@
+---
+import {pages,support} from '../data/pages';
+import {renderTool} from '../lib/markup.mjs';
+export function getStaticPaths() {
+ return [...pages,...support.map(p=>({...p,kind:'info',title:p.h1+' | Voice Observatory'}))].map(p=>({params:{slug:p.slug||undefined},props:{page:p}}));
+}
+const {page}=Astro.props;
+const tool='kind' in page && page.kind!=='info';
+const title=page.title;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={page.desc} />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#11171d" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/studio.css" />
+</head>
+<body data-tool={page.kind}>
+<a class="skip" href="#main">Skip to tool</a>
+<header class="site-header">
+ <a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#b9f5d8"/><path d="M6 20h5l3-11 5 18 4-13 3 6h4" fill="none" stroke="#15231c" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Voice Observatory<small>ACOUSTIC TOOLKIT</small></span></a>
+ <nav aria-label="Main tools">{pages.map(p=><a href={p.slug?'/'+p.slug+'/':'/'} aria-current={p.slug===page.slug?'page':undefined}>{p.nav}</a>)}</nav>
+ <span class="preview-label">PREVIEW</span>
+</header>
+<main id="main">
+ <div class="intro"><div><span class="eyebrow">{'tag' in page?page.tag:'FIELD NOTES'}</span><h1>{page.h1}</h1><p>{page.desc}</p></div>{tool&&<div class="privacy-mark">LOCAL PROCESSING<br/><span>No account · No upload service</span></div>}</div>
+ {tool && <Fragment set:html={renderTool(page.kind)} />}
+ {tool && 'sections' in page && <div class="reading-guide"><div><span class="eyebrow">FIELD GUIDE</span><h2>Use the tool with confidence</h2></div>{page.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}</div>}
+ {tool && 'faq' in page && <section class="faq"><span class="eyebrow">ANSWERS</span><h2>Frequently asked questions</h2>{page.faq.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>}
+ {!tool && 'body' in page && <article class="subpanel"><p>{page.body}</p>{page.slug==='contact'&&<p><a href="https://github.com/garrison2025/Pitch-Detector/issues">Repository issue tracker</a></p>}</article>}
+ {tool && <section class="related"><span class="eyebrow">CONTINUE EXPLORING</span><h2>Related acoustic tools</h2><div>{pages.filter(p=>p.slug!==page.slug).map(p=><a href={p.slug?'/'+p.slug+'/':'/'}><strong>{p.nav}</strong><span>{p.desc}</span><b aria-hidden="true">↗</b></a>)}</div></section>}
+</main>
+<footer><a class="brand" href="/">Voice Observatory</a><span>Independent preview · single-note analysis</span><nav aria-label="Site information">{support.map(p=><a href={'/'+p.slug+'/'}>{p.h1==='About Voice Observatory'?'About':p.slug.charAt(0).toUpperCase()+p.slug.slice(1)}</a>)}</nav></footer>
+{tool&&<script is:inline type="module" src="/assets/app.mjs"></script>}
+</body>
+</html>
