@@ -320,7 +320,7 @@ export const pages = [
       ],
       [
         "Practice Pitch Accuracy",
-        "Practice one note or a generated major scale. The singing test measures pitch matching only, not rhythm, tone quality, interpretation or overall singing ability. The tool does not encourage a highest-note challenge."
+        "Practice one note or a generated major scale. Run a full scale with eight automatically advancing visual targets, then inspect each note's accuracy, coverage, overall hit rate and median pitch error. No reference tone plays during scored capture; listen before starting and stop if a target is uncomfortable. Prepare the lowest overall-hit note for a separate retry or export the results locally. The singing test measures pitch matching only, not rhythm, tone quality, interpretation or overall singing ability. The tool does not encourage a highest-note challenge."
       ],
       [
         "Train Within Your Vocal Range",

@@ -89,3 +89,6 @@ Timed standardized original reading, P10/P90 and explicitly retained recent thre
 
 ## V1.6 C06/C11
 Added file playback, first-channel waveform, synchronized browser-time cursor, selected interval playback/loop, stable measured note events and CSV to existing /voice-pitch-analyzer/. Scope remains vocal pitch monitor / local file analysis, not transcription or polyphonic correction. No SEO route changes; no production indexing. New CI pending.
+
+## V1.6 C07
+Full eight-note visual scale run on existing practice module; per-note results and explicit weakest-hit retry. User needs related to match the pitch / sing the note covered without new pages. Independent practice index gate unchanged. New tests pending.

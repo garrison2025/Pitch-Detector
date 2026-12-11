@@ -87,3 +87,6 @@ Timed reading and tab-only recent comparisons implemented. Capture time clipped 
 
 ## V1.6 analyzer playback
 Prior a41be4d passed 13 unit / 37 browser groups (48759692376), live 48759692907. Local file playback/waveform/time cursor, loop and stable note events added; new unit and browser fixture tests pending, physical-device accuracy and codec sync not certified. Object URL and interval cleanup on fresh capture/discard/pagehide. Original 50 MB / 300 s / decoded-memory checks retained; decode-before-limit remains open.
+
+## V1.6 C07
+Added continuous visual scale with individual capture-window scores, per-note results/CSV, retry preparation and cancellation. Playback regression 48764573681 failed due closed details visible-text assertion; corrected ordering; new CI pending. No release approval.
