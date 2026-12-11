@@ -74,15 +74,15 @@ export const pages = [
     "sections": [
       [
         "Test Your Vocal Range Online",
-        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
+        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The endpoint evidence shows whether a note came from a stable microphone estimate or an unmeasured manual selection; adjusting one endpoint does not erase the other. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
       ],
       [
         "Vocal Range Calculator",
-        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. The endpoint frequency summary also shows the selected notes in Hz at the current A4 reference. A default example is not your measured range."
+        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. The endpoint frequency summary also shows the selected notes in Hz at the current A4 reference. These reference frequencies can differ from captured microphone estimates. A default example is not your measured range. Clear selected range to start again."
       ],
       [
         "Vocal Range Chart",
-        "The chromatic voice range chart highlights the notes between your low and high selections. Listen to endpoint reference tones and compare their positions. The chart and printable result reflect the selected endpoints; they do not infer how comfortably every intervening note can be sung."
+        "The chromatic voice range chart highlights the notes between your low and high selections. Listen to endpoint reference tones and compare their positions. The chart and printable result reflect the selected endpoints and identify their individual measurement evidence. They do not infer how comfortably every intervening note can be sung."
       ],
       [
         "Compare Common Voice Types",

@@ -63,3 +63,6 @@ Isolated candidate run 48746521066 passed 12 unit and 28 browser groups, zero cr
 
 ## Targeted F03 calibration test
 Added virtual 440 Hz contamination test: start synthetic device stream, initiate two-second calibration, assert pitched contamination rejection and stop. Not environmental-noise or physical-device certification. New CI pending. Upgrade run 48750239214 passed 12 unit and 29 browser groups including 600.083 s endurance. Keyword revision live run 48752277133 passed. No index/ad changes.
+
+## F11 endpoint provenance follow-up
+Baseline c5c39f8 passed 12 unit and 30 browser groups (48752844784); contaminated calibration rejected, keyword filters/CSV/calibrated range passed, live 48752844740 passed. Added per-endpoint mic evidence, measured Hz/A4/valid-frame duration and selection timestamp, report evidence, manual edit invalidates only that endpoint, clear range, reset clears endpoint measurement evidence, stale tuning mismatch marked. Stable endpoint now requires microphone source and consistent current A4. New test pending; physical singers and comfort review remain open. No production index or ad changes.
