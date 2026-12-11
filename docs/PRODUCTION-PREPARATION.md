@@ -1,7 +1,7 @@
 # Production release preparation — 2026-12-12
 Status: engineering preview accepted under automated scope. Actual production domain unknown; production activation not authorized. See [RELEASE-POLICY.md](RELEASE-POLICY.md).
 ## Evidence
-98ff8643b6a2579f3fa0d45e9877b71b796b643a: quality 48898301359 PASS (14 unit, 43 browser groups, 13 task-route / 43 controls, SEO, build and security gates). Last application change 9a90bec live 48897582757 PASS; latest test/docs-only revision not separately live verified. Physical and competitor measurement remain optional NOT_TESTED, not owner tasks.
+Application revision 24f0adf8b34fc32312ecbd87fc9183cb96a40a51: quality 48901220099 PASS (16 unit / 46 browser groups, 13 V1.6 task-route / 43 control checks, 12 unique H1/descriptions, 30 fragments, static build and SEO rehearsal); live 48901220042 PASS. All six planned V1.7 launch enhancements (E01–E05/E07) and twelve V1.6 principal workflows have automated evidence. E06 offline cache deferred, non-blocking. Latest lab load 27.0–30.4 ms, decoded resources 156681–172289 bytes; zero external requests in measured runs. These are local CI observations, not field speed or physical accuracy. Security audit 295 dependency entries, 0 high/critical, 4 moderate, 1 low. Subsequent docs-only commit is not separately live-verified. Optional physical measurements remain NOT_TESTED, not owner tasks.
 ## Production checklist
 1. Confirm custom domain, contact identity, commercial GO or explicit risk exception and production authorization. Record visual approval decision separately; do not require a manual audio testing campaign.
 2. Bind verified HTTPS host, configure www and pages.dev redirects preserving paths/queries, avoid chains.

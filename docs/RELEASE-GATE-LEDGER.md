@@ -111,3 +111,7 @@ Added display-only Hz axis, channel selection/provenance and native slower playb
 
 ## V1.7 E04/E05/E07
 3589f99 CI 48900434438 PASS and live 48900434425 PASS. Added explicit listen/match, stable candidate extrema with confirmation, and issue tracker links. New QA pending. No mandatory manual tests, domain/index/ads change. E06 deferred.
+
+## V1.7 final automated acceptance and scope freeze
+Application revision 24f0adf8b34fc32312ecbd87fc9183cb96a40a51: quality 48901220099 PASS (16 unit / 46 browser groups, 13 V1.6 task-route / 43 control checks, 12 unique H1/descriptions, 30 fragments, static build and SEO rehearsal); live 48901220042 PASS. All six planned V1.7 launch enhancements (E01–E05/E07) and twelve V1.6 principal workflows have automated evidence. E06 offline cache deferred, non-blocking. Latest lab load 27.0–30.4 ms, decoded resources 156681–172289 bytes; zero external requests in measured runs. These are local CI observations, not field speed or physical accuracy. Security audit 295 dependency entries, 0 high/critical, 4 moderate, 1 low.
+No additional development required by the current launch scope. Documented limitations and optional unmeasured physical evidence remain. Production authorization, domain/identity, commercial decision, visual approval and actual production SEO/ads remain separate; no index or advertising changes.

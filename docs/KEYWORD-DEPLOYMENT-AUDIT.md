@@ -107,3 +107,7 @@ Linear Hz trace, selected-channel file analysis and playback speed on existing t
 
 ## V1.7 E04/E05/E07
 Beginner listen-and-match, free observed stable range and public issue feedback link added to existing tools. No additional keyword/page scope. Prior E01–E03 fixture and live checks passed; new QA pending.
+
+## V1.7 final SEO regression
+Application revision 24f0adf8b34fc32312ecbd87fc9183cb96a40a51: quality 48901220099 PASS (16 unit / 46 browser groups, 13 V1.6 task-route / 43 control checks, 12 unique H1/descriptions, 30 fragments, static build and SEO rehearsal); live 48901220042 PASS. All six planned V1.7 launch enhancements (E01–E05/E07) and twelve V1.6 principal workflows have automated evidence. E06 offline cache deferred, non-blocking. Latest lab load 27.0–30.4 ms, decoded resources 156681–172289 bytes; zero external requests in measured runs. These are local CI observations, not field speed or physical accuracy. Security audit 295 dependency entries, 0 high/critical, 4 moderate, 1 low.
+No new routes, keyword assignments or indexing policy. Original 493 MAP / 7 CONDITIONAL / 145 DEFER / 220 EXCLUDE preserved. No fixed-US ranking claim. Production canonical/sitemap/host verification after domain confirmation.
