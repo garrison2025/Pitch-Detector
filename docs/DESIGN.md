@@ -1,3 +1,7 @@
 # Precision Studio — provisional implementation direction
 V1.5 candidate from Traffic-Site-Playbook. Not a signed design lock.
 Visual thesis: an acoustic measurement instrument, not a dashboard of generic SaaS cards. Dark graphite (#11171d), panel (#182129), mint (#b9f5d8) for measured signals and primary actions, amber (#ffd095) for warnings, muted (#a9bac4), blue (#8ab8e0) for comparison. Original geometric waveform mark, system font, large note readout, central time trace, measurement settings right; on mobile note/frequency lead, then chart and responsive controls. No fake graph, synthetic mode explicitly labeled. Reduced-motion CSS. Page-specific sections for range, frequency table, voice statistics, analyzer and practice. Actual Chromium captures from run 48732915399; unapproved. Missing: independent reviewer/owner approval, actual reference capture audit, final fidelity review and verified design lock manifest. No release approval implied.
+
+
+### Measured-state motion
+Use immediate measured note/frequency updates, with one optional 180 ms note-change transition and a short discrete transport-state fade. Do not animate numeric values or every sampled frame. Replace previous effect on change, cancel on stop/reset/pause/pagehide/hidden tab/reduced-motion change; no new animation dependency. Existing plot, meter and signal-precision behavior unchanged. Browser regression covers 390/1440 and normal/reduced modes; visual acceptance and exact deployment separate.

@@ -18,6 +18,37 @@ try{
  await test('six routes, desktop and mobile responsive layout',async()=>{for(const width of [320,360,390,768,1024,1440]){await p.setViewportSize({width,height:900});for(const [i,path] of paths.entries()){let response=await p.goto(url+path);assert.equal(response.status(),200);assert.equal(await p.locator('h1').count(),1);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'overflow '+width+' '+path);if(width===390||width===1440)await p.screenshot({path:resolve(out,'route-'+i+'-'+width+'.png'),fullPage:true})}}});
  await p.setViewportSize({width:1440,height:900});
  await test('live synthetic DSP demo, target, pause, stop and CSV',async()=>{await p.goto(url+'/');await p.locator('#demo').click();await waitText(p,'current-note','A4');assert.ok(Math.abs(parseFloat(await p.locator('#current-hz').innerText())-440)<8);await p.locator('#pause').click();await waitText(p,'status','Paused');await p.locator('#pause').click();await waitText(p,'status','Synthetic');await p.locator('#stop').click();await waitText(p,'status','Stopped');const dl=p.waitForEvent('download');await p.locator('#csv').click();const d=await dl;const csv=await readFile(await d.path(),'utf8');assert.ok(csv.startsWith('time_s,duration_s,hz'));assert.ok(csv.includes('demo'));await p.screenshot({path:resolve(out,'detector-measured-1440.png'),fullPage:true});await p.setViewportSize({width:390,height:844});await p.screenshot({path:resolve(out,'detector-measured-390.png'),fullPage:true});await p.setViewportSize({width:1440,height:900})});
+ await test('measurement motion follows real note changes, cancels and respects reduced motion',async()=>{
+  for(const width of [390,1440])for(const reducedMotion of ['no-preference','reduce']){
+   const c=await browser.newContext({viewport:{width,height:900},reducedMotion});
+   try{
+    const q=await c.newPage();
+    await q.goto(url+'/');
+    await q.evaluate(()=>{
+     window.__noteMotion=[];
+     const el=document.getElementById('current-note');
+     new MutationObserver(()=>{window.__noteMotion.push({text:el.textContent,animations:el.getAnimations().filter(a=>a.playState==='running').length})}).observe(el,{childList:true,characterData:true,subtree:true});
+    });
+    await q.locator('#demo').click();
+    await waitText(q,'current-note','A4');
+    assert.ok(Math.abs(parseFloat(await q.locator('#current-hz').innerText())-440)<8);
+    const first=await q.evaluate(()=>window.__noteMotion.find(x=>x.text==='A4'));
+    assert.ok(first);
+    assert.equal(first.animations>0,reducedMotion==='no-preference');
+    await q.locator('#target').selectOption('72');
+    await waitText(q,'current-note','C5');
+    assert.ok(Math.abs(parseFloat(await q.locator('#current-hz').innerText())-523.25)<10);
+    assert.ok(await q.evaluate(()=>document.getElementById('current-note').getAnimations().length<=1));
+    await q.locator('#stop').click();
+    await waitText(q,'status','Stopped');
+    assert.equal(await q.locator('#current-note').evaluate(el=>el.getAnimations().length),0);
+    await q.locator('#reset').click();
+    await waitText(q,'current-note','—');
+    assert.equal(await q.locator('#current-note').evaluate(el=>el.getAnimations().length),0);
+    await q.screenshot({path:resolve(out,'motion-'+width+'-'+reducedMotion+'.png'),fullPage:true});
+   }finally{await c.close()}
+  }
+ });
  await test('explicit IndexedDB save, compare, JSON export and clear',async()=>{await p.locator('#save-session').click();await waitText(p,'history-summary','Saved locally');assert.equal(await p.locator('#compare option').count(),2);await p.locator('#compare').selectOption({index:1});await waitText(p,'plot-caption','Blue = saved session');const dl=p.waitForEvent('download');await p.locator('#export-session').click();const d=await dl;const j=JSON.parse(await readFile(await d.path(),'utf8'));assert.equal(j.version,1);assert.equal(j.sessions.length,1);assert.ok(j.sessions[0].frames.length);p.once('dialog',d=>d.accept());await p.locator('#clear-session').click();await p.waitForFunction(()=>/^0 saved sessions\b/.test(document.getElementById('history-summary')?.textContent||''),null,{timeout:15000});assert.equal(await p.locator('#compare option').count(),1)});
  await test('frequency chart and conversion',async()=>{await p.goto(url+'/note-frequency-chart/');await p.locator('#chart-note').selectOption('69');await waitText(p,'note-hz','440.000');await p.locator('#chart-hz').fill('880');await waitText(p,'nearest-note','A5');await p.locator('#octave').selectOption('4');assert.equal(await p.locator('#frequency-rows tr:visible').count(),12);await p.locator('#chart-a4').fill('442');await waitText(p,'note-hz','442.000');const dl=p.waitForEvent('download');await p.locator('#chart-csv').click();assert.ok((await readFile(await (await dl).path(),'utf8')).split('\n').length===13)});
  await test('manual range, fake microphone capture and independent endpoint',async()=>{await p.goto(url+'/vocal-range-test/');await p.locator('#low-note').selectOption('48');await p.locator('#high-note').selectOption('72');await waitText(p,'range-span','24');await p.locator('#start').click();await waitText(p,'status','Listening');await waitText(p,'current-note','A4');await p.waitForTimeout(600);await p.locator('#capture-low').click();await waitText(p,'range-status','Captured low endpoint A4');assert.equal(await p.locator('#high-note').inputValue(),'72');assert.equal(await p.locator('#range-span').innerText(),'3');await p.locator('#stop').click();await waitText(p,'status','Stopped')});
