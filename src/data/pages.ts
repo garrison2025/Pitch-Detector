@@ -39,6 +39,10 @@ export const pages = [
         "No. It estimates one fundamental frequency at a time."
       ],
       [
+        "Is a pitch detector the same as a frequency spectrum analyzer?",
+        "No. This tool identifies the repeating fundamental of a pitched sound. A spectrum analyzer shows energy at many frequencies at once, and a DTMF tone detector decodes telephone keypad signals. These are different tasks."
+      ],
+      [
         "Why does the octave jump?",
         "Harmonics may dominate the fundamental. Check the candidate frequencies and use a steady tone."
       ],
@@ -96,11 +100,11 @@ export const pages = [
       ],
       [
         "Can range determine voice type?",
-        "No. It is one useful reference among several factors."
+        "No. It is one useful reference among several factors. Where the voice feels comfortable over a phrase (tessitura), timbre and register transitions matter. Use the reference ranges as context, not as a classification test."
       ],
       [
         "How are octaves calculated?",
-        "Twelve semitones equal one octave."
+        "Twelve semitones equal one octave. Count the interval between the two selected notes, not the number of note names including both endpoints. For example C3 to G4 is 19 semitones, about 1.58 octaves."
       ],
       [
         "Can I enter notes manually?",
@@ -153,6 +157,14 @@ export const pages = [
       [
         "What frequency is middle C?",
         "Approximately 261.626 Hz at A4 = 440 Hz."
+      ],
+      [
+        "What note is G3, and what is its frequency?",
+        "G3 is G in the third scientific-pitch octave, seven semitones above C3. At A4 = 440 Hz its frequency is about 195.998 Hz. Select G in the pitch-class filter to compare other octaves."
+      ],
+      [
+        "What frequency is B flat?",
+        "It depends on octave and tuning. At A4 = 440 Hz, B-flat3 is about 233.082 Hz and B-flat4 is about 466.164 Hz. Choose A-sharp / B-flat in the table filter."
       ],
       [
         "How do you convert Hz to a note?",
@@ -263,7 +275,7 @@ export const pages = [
     "faq": [
       [
         "How is a pitch monitor different from an instant detector?",
-        "The monitor emphasizes a longer time series and session comparison."
+        "The monitor emphasizes a longer time series and session comparison. It tracks pitch measurements from one source, not identity, location, multi-speaker conversations or musical notation from a full mix."
       ],
       [
         "Can I analyze an audio file?",
