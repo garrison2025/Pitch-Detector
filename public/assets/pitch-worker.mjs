@@ -1,0 +1,2 @@
+import {detect} from './music.mjs';
+self.onmessage=({data})=>{try{self.postMessage({id:data.id,...detect(data.samples,data.rate,data.options)})}catch(e){self.postMessage({id:data.id,hz:0,clarity:0,db:-120,candidates:[],reason:"analysis error"})}};
