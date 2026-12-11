@@ -66,3 +66,6 @@ Added virtual 440 Hz contamination test: start synthetic device stream, initiate
 
 ## F11 endpoint provenance follow-up
 Baseline c5c39f8 passed 12 unit and 30 browser groups (48752844784); contaminated calibration rejected, keyword filters/CSV/calibrated range passed, live 48752844740 passed. Added per-endpoint mic evidence, measured Hz/A4/valid-frame duration and selection timestamp, report evidence, manual edit invalidates only that endpoint, clear range, reset clears endpoint measurement evidence, stale tuning mismatch marked. Stable endpoint now requires microphone source and consistent current A4. New test pending; physical singers and comfort review remain open. No production index or ad changes.
+
+## F07/F08 display and target clarity
+Baseline run 48753462623 passed 12 unit and 31 browser groups; live 48753462575 passed. Separate held display, observed nearest note, target Hz, and gauge semantics; homepage action transfers observed note to target without changing raw frames or plays nearest reference through existing stop-and-play flow. Test checks A4 hold while generated input moves to C5, target transfer and reset. New CI pending; physical audio timing remains unverified.

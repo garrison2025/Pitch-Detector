@@ -14,7 +14,7 @@ export const pages = [
       ],
       [
         "Find a Musical Note by Sound",
-        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note; export session frames. A note finder by voice works on one pitched sound at a time, not a melody transcription or a visual score reader."
+        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note, or use the detected note as the next reference target. The current measured frequency, nearest note reference and chosen target are separate values. Hear detected note plays the nearest reference pitch, not your recorded audio, and stops active measurement before playback. Export session frames. A note finder by voice works on one pitched sound at a time, not a melody transcription or a visual score reader."
       ],
       [
         "What Note Am I Singing?",
@@ -22,7 +22,7 @@ export const pages = [
       ],
       [
         "Check Your Pitch Against a Target",
-        "Use the voice pitch test to compare a single note against a chosen reference. A positive target error means sharp relative to the target and a negative error means flat. A 1,200-cent error is an octave. This pitch checker gives measurement feedback; it does not automatically tune, shift or repair the recording. As a microphone frequency detector it reports a periodic fundamental, not an arbitrary frequency spectrum, radio signal or noise frequency."
+        "Use the voice pitch test to compare a single note against a chosen reference. A positive target error means sharp relative to the target and a negative error means flat. A 1,200-cent error is an octave. Display hold retains the displayed note for comparison, while the nearest measured note, frequency and detected-key highlight continue following the input. This pitch checker gives measurement feedback; it does not automatically tune, shift or repair the recording. As a microphone frequency detector it reports a periodic fundamental, not an arbitrary frequency spectrum, radio signal or noise frequency."
       ],
       [
         "Accuracy and Microphone Troubleshooting",
