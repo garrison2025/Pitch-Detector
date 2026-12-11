@@ -1,0 +1,44 @@
+name: Import exact verified candidate lock (one-time)
+on:
+  push:
+    branches: [security/astro-7-5-review]
+    paths: ['.github/workflows/import-reviewed-lock.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Retrieve and verify previously tested files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = security/astro-7-5-review
+          gh run download 48746521066 --repo "$GITHUB_REPOSITORY" --name candidate-lock-and-evidence --dir /tmp/reviewed-lock
+          cd /tmp/reviewed-lock
+          printf '%s\n' 'fcd7ceb0aeef968a473c13f6e88ccfa6051b43cf05ff870051358d91ba0193ac  package.json' '24170708e8f92d3fbba0b82a774ba9c1dfe65f33030e7f094d6222b88ef80e53  package-lock.json' | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          cp /tmp/reviewed-lock/package.json /tmp/reviewed-lock/package-lock.json .
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('package.json')); const l=JSON.parse(fs.readFileSync('package-lock.json')); if(p.devDependencies.astro!=='7.5.0'||l.packages['node_modules/astro'].version!=='7.5.0')throw Error('Unexpected version');p.engines.node='>=22.23.4';l.packages[''].engines.node=p.engines.node;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\\n');fs.writeFileSync('package-lock.json',JSON.stringify(l,null,2)+'\\n')"
+          printf '22.23.5\n' > .nvmrc
+          npm ci --ignore-scripts --no-audit --no-fund
+          node tools/dependency-review.mjs
+          npm run check
+          npm run build
+          npm run audit
+          node tools/release-rehearsal.mjs
+      - name: Commit only reviewed dependency and Node metadata on security branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json .nvmrc
+          git diff --cached --quiet && exit 1
+          git commit -m "Import verified Astro 7.5.0 dependency lock and pin Node 22.23.5"
+          git push origin HEAD:refs/heads/security/astro-7-5-review
