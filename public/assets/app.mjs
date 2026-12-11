@@ -1,6 +1,30 @@
 import {hz,midi,note,cents,score,octaveOffset,recommendWindow,pitchStability,intervalQuestion,displayPitchSeries,periodAlternatives,comparisonAnchor,practiceFrameOverlap,stableNoteEvents} from './music.mjs';
 const $=id=>document.getElementById(id),on=(id,event,fn)=>$(id)?.addEventListener(event,fn);
-const put=(id,value)=>{const el=$(id),next=String(value);if(el&&el.textContent!==next)el.textContent=next};
+// Feedback follows committed measurements; it never interpolates or delays a numerical result.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)'),feedbackAnimations=new Map();
+function cancelFeedback(el){const active=feedbackAnimations.get(el);if(active){active.cancel();feedbackAnimations.delete(el)}}
+function clearFeedback(){for(const el of [...feedbackAnimations.keys()])cancelFeedback(el)}
+motionPreference.addEventListener?.('change',()=>{if(motionPreference.matches)clearFeedback()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearFeedback()});
+window.addEventListener('pagehide',clearFeedback);
+function feedback(el,kind){
+ cancelFeedback(el);
+ if(motionPreference.matches||document.hidden||typeof el.animate!=='function')return;
+ const frames=kind==='note'?[{opacity:.84,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}]:[{opacity:.75},{opacity:1}];
+ const animation=el.animate(frames,{duration:kind==='note'?180:150,easing:'cubic-bezier(.2,.8,.2,1)'});
+ feedbackAnimations.set(el,animation);
+ animation.onfinish=()=>{if(feedbackAnimations.get(el)===animation)feedbackAnimations.delete(el)};
+ animation.oncancel=()=>{if(feedbackAnimations.get(el)===animation)feedbackAnimations.delete(el)};
+}
+const put=(id,value)=>{
+ const el=$(id),next=String(value);
+ if(!el||el.textContent===next)return;
+ el.textContent=next;
+ if(id==='current-note'){
+  if(next==='—'||document.body.dataset.capture==='stopped'||document.body.dataset.capture==='paused')cancelFeedback(el);
+  else feedback(el,'note');
+ }else if(id==='status'&&next!=='Ready'){feedback(el,'status')}
+};
 const val=(id,fallback)=>$(id)?Number($(id).value):fallback;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fmt=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'—';
@@ -27,7 +51,7 @@ function setupStudio(){
  const options=()=>({min:55,max:2000,threshold:val('clarity',.78),gate});
  function bufferFor(rate,frequency){return recommendWindow(frequency,rate,val('response',8192),$('register-hint')?.value||'auto')}
  function updateWindow(rate=ctx?.sampleRate||48000,frequency=latest?.frame?.hz){const n=bufferFor(rate,frequency);if(analyser&&analyser.fftSize!==n)analyser.fftSize=n;put('window-hint','Active analysis window: '+n+' samples ('+fmt(n/rate*1000,1)+' ms). Full frequency search; this is not end-to-end latency.');return n}
- const currentStatus=(m,message)=>{mode=m;document.body.dataset.capture=m;put('status',message);$('signal-dot').classList.toggle('active',m==='mic'||m==='demo'||m==='file');$('start').disabled=m==='requesting'||m==='mic'||m==='file';if($('quick-start'))$('quick-start').disabled=$('start').disabled;put('task-input-status',message);$('demo').disabled=m==='requesting'||m==='file';$('pause').disabled=!['mic','demo','paused'].includes(m);$('pause').textContent=m==='paused'?'Resume':'Pause';$('stop').disabled=m==='idle'||m==='stopped';if($('record'))$('record').disabled=m!=='mic';if($('start-practice'))$('start-practice').disabled=m==='requesting'||m==='file'||!!exercise;if($('scale-start'))$('scale-start').disabled=m==='requesting'||m==='file'||!!exercise||!!scaleRun;};
+ const currentStatus=(m,message)=>{mode=m;document.body.dataset.capture=m;if(['idle','stopped','paused','requesting'].includes(m))cancelFeedback($('current-note'));put('status',message);$('signal-dot').classList.toggle('active',m==='mic'||m==='demo'||m==='file');$('start').disabled=m==='requesting'||m==='mic'||m==='file';if($('quick-start'))$('quick-start').disabled=$('start').disabled;put('task-input-status',message);$('demo').disabled=m==='requesting'||m==='file';$('pause').disabled=!['mic','demo','paused'].includes(m);$('pause').textContent=m==='paused'?'Resume':'Pause';$('stop').disabled=m==='idle'||m==='stopped';if($('record'))$('record').disabled=m!=='mic';if($('start-practice'))$('start-practice').disabled=m==='requesting'||m==='file'||!!exercise;if($('scale-start'))$('scale-start').disabled=m==='requesting'||m==='file'||!!exercise||!!scaleRun;};
  function makeWorker(){if(worker)return worker;worker=new Worker(new URL('./pitch-worker.mjs',import.meta.url),{type:'module'});worker.onmessage=({data})=>{const p=pending.get(data.id);if(!p)return;pending.delete(data.id);clearTimeout(p.timeout);analysisTimings.push(performance.now()-p.started);if(analysisTimings.length>240)analysisTimings.shift();p.resolve(data)};worker.onerror=()=>{for(const p of pending.values()){clearTimeout(p.timeout);p.reject(Error('Pitch analysis worker failed'))}pending.clear();worker?.terminate();worker=null};return worker}
  function analyze(samples,rate){return new Promise((resolve,reject)=>{const request=++id;let w;try{w=makeWorker()}catch(e){reject(e);return}const timeout=setTimeout(()=>{pending.delete(request);reject(Error('Analysis timed out'))},5000);pending.set(request,{resolve,reject,timeout,started:performance.now()});try{w.postMessage({id:request,samples,rate,options:options()},[samples.buffer])}catch(e){clearTimeout(timeout);pending.delete(request);reject(e)}})}
  function discardRecording(){const rec=rawRecorder;rawRecorder=null;clearTimeout(recordTimer);if(rec&&rec.state!=='inactive'){try{rec.stop()}catch{}}recordChunks=[];recordBytes=0;recordBlob=null;recordingName='';if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=null;const player=$('recording');if(player){player.pause();player.removeAttribute('src');player.load();player.hidden=true}put('file-status','Recording discarded from this page.');}
