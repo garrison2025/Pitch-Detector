@@ -74,11 +74,11 @@ export const pages = [
     "sections": [
       [
         "Test Your Vocal Range Online",
-        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The endpoint evidence shows whether a note came from a stable microphone estimate or an unmeasured manual selection; adjusting one endpoint does not erase the other. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
+        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The guided range test listens for a fresh stable low note, stops capture for confirmation, then repeats for a comfortable high note. Retry either candidate without forcing your voice. The endpoint evidence shows whether a note came from a stable microphone estimate or an unmeasured manual selection; adjusting one endpoint does not erase the other. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
       ],
       [
         "Vocal Range Calculator",
-        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. The endpoint frequency summary also shows the selected notes in Hz at the current A4 reference. These reference frequencies can differ from captured microphone estimates. A default example is not your measured range. Clear selected range to start again."
+        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. The endpoint frequency summary also shows the selected notes in Hz at the current A4 reference. These reference frequencies can differ from captured microphone estimates. A default example is not your measured range. Clear selected range to start again. Transfer selected bounds within C2–C6 to the practice tool using a local link; this transfers note numbers and tuning, not audio."
       ],
       [
         "Vocal Range Chart",
@@ -142,7 +142,7 @@ export const pages = [
       ],
       [
         "Frequency to Note Converter",
-        "Enter a positive frequency to use the Hz to note converter. The tool returns the nearest MIDI note and its cents offset in twelve-tone equal temperament. At A4 = 440 Hz, 128 Hz is nearest C3 (about −37.6 cents). The result includes the nearest note's reference frequency as well as its cents offset. It is a mathematical conversion, not a microphone measurement."
+        "Enter a positive frequency to use the Hz to note converter. The tool returns the nearest MIDI note and its cents offset in twelve-tone equal temperament. At A4 = 440 Hz, 128 Hz is nearest C3 (about −37.6 cents). The result includes the nearest note's reference frequency as well as its cents offset. Copy a conversion link to reopen the selected note or frequency and A4 reference. Only numeric conversion parameters are included, not audio or session history. It is a mathematical conversion, not a microphone measurement."
       ],
       [
         "Piano Note Frequencies",

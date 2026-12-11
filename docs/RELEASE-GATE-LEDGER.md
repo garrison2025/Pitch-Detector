@@ -78,3 +78,6 @@ Clip estimated frame intervals to practice window using sample timestamp, not wo
 
 ## Consolidated verified baseline — 2026-12-11
 4a297d56bd7c591607379deeacb1f30ee3c296e3: 13 unit and 34 browser groups PASS (48755009068); live 48755003442 PASS; F03 contamination, F07 display hold, F11 endpoint provenance, F10 capture accounting and F13 timing/permission race now fixture-tested. Upgraded framework endurance 600.083s on c3c6240 (48750239214), not re-run on every subsequent commit. All 18 have implemented counterparts; A10 physical devices/latency, A12 competitor inputs, independent visual and actual production release remain open. Earlier pending statements in this ledger are historical. Current status: RELEASE.md. New static intent gate pending CI; no index/domain/ad changes.
+
+## V1.6 start
+Baseline fe83b293 passed 13 unit and 34 browser groups, SEO intent audit and live verification. Guided range fresh candidate and explicit transfer, converter fragment handling and detector handoff added; new QA pending. Physical and commercial release gates remain open. See V1.6-COMPETITOR-ENHANCEMENT.md.

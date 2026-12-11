@@ -80,3 +80,6 @@ Strengthen matching-note task without adding routes or changing keyword decision
 
 ## Consolidated engineering baseline
 Exact deployed 4a297d56bd7c591607379deeacb1f30ee3c296e3, run 48755009068 PASS 13 unit and 34 browser groups, live 48755003442 PASS. All six tool workflows implemented and fixture-tested. Final static intent audit adds unique H1/description, primary title ownership and cross-page fragment checks; new audit revision pending CI. No source keyword status mutation, no fixed-US per-keyword SERP validation, no index/rank/traffic claim. Conditional practice remains excluded from production rehearsal sitemap. Current release status in RELEASE.md; stop speculative scope expansion and resolve remaining evidence gates.
+
+## V1.6 competitor enhancement
+Added guided low/high confirmation and retry, explicit selected range to practice (C2–C6 bounds), detector measured Hz to converter, numeric fragment conversion link. Original matrix and 12 route inventory unchanged. C03 implemented, C08/C10 partial; new regression tests pending. No fixed-US SERP change, no index or ads. See V1.6-COMPETITOR-ENHANCEMENT.md.
