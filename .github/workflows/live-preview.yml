@@ -10,6 +10,11 @@ on:
       - 'src/**'
       - 'public/_headers'
       - 'public/robots.txt'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+      - 'tools/write-build-info.mjs'
+      - 'astro.config.mjs'
 permissions:
   contents: read
 jobs:
@@ -20,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
       - run: node tools/live-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()

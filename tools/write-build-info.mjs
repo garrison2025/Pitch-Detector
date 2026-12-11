@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const lock=read('package-lock.json'),actual=read('node_modules/astro/package.json').version,expected=lock.packages['node_modules/astro'].version;
+assert.equal(actual,expected,'installed Astro differs from reviewed lock');
+const git=spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'});
+const candidate=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||git.stdout?.trim()||'';
+const commit=/^[0-9a-f]{40}$/.test(candidate)?candidate:null;
+const data={format:1,mode:'preview',astro:actual,node:process.versions.node,lockSha256:createHash('sha256').update(readFileSync('package-lock.json')).digest('hex'),commit};
+writeFileSync('dist/build-info.json',JSON.stringify(data,null,2)+'\n');
+console.log('BUILD_INFO '+JSON.stringify(data));
