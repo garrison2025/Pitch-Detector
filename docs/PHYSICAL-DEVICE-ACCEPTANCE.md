@@ -1,7 +1,7 @@
-# Physical-device and independent release acceptance
+# Optional physical-device and independent measurement reference
 2026-12-12 | V1.6 | NOT_TESTED unless individual evidence is recorded.
 
-Basis: Traffic-Site-Playbook research/2026-12-11-pitch-detector-complete-build-plan-v1.2.md, especially A04/A06/A07/A08/A09/A10/A11/A12. This is the execution checklist, not a waiver or test result. Record exact deployed build from https://pitch-detector.pages.dev/build-info.json. Keep raw personal recordings private and local; do not commit device identifiers, account details or voice recordings to this public repo.
+Basis: Traffic-Site-Playbook research/2026-12-11-pitch-detector-complete-build-plan-v1.2.md, especially A04/A06/A07/A08/A09/A10/A11/A12. This protocol is optional under RELEASE-POLICY.md (2026-12-12), not a mandatory owner task or test result. Record exact deployed build from https://pitch-detector.pages.dev/build-info.json. Keep raw personal recordings private and local; do not commit device identifiers, account details or voice recordings to this public repo.
 
 ## Current evidence and revision boundary
 - b7b59b7 passed 14 unit / 42 browser, 13 task-route and 43 control checks (48896760706); live 48896760682 passed.
@@ -48,4 +48,4 @@ Target: end-to-end p95 <200 ms on typical real devices, from physical sound onse
 Original plan requires at least Online Mic Test, Pitch Detector, Pitch Lama. Confirm availability and permission first. Use the same local generated single tones and consented local human voice, same device/browser/room/input and comparable settings. Alternate order, repeat measurements; distinguish feature unavailable from a failed measurement. Record start steps, correct note counts, wrong-octave counts, uncertainty/low-signal handling, measured latency when equipment supports it, repeated tests and export. Do not transmit a personal recording to a third party without permission. Record competitor URL/date, build/settings if known, input ID, actual result, and evidence. All competitors remain NOT_TESTED until actual evidence exists; no inferred comparative ranking. See evidence template.
 
 ## Release decision
-Only after source-plan acceptance, independent visual approval, real hardware evidence, commercial GO or explicit owner exception, domain and production/ads gates. This checklist does not authorize release, indexing or ads. Store only de-identified aggregate results and approved evidence; missing evidence remains open. Use PASS / FAIL / NOT_TESTED / NOT_APPLICABLE with a reason, reviewer and exact revision. NOT_APPLICABLE requires explicit explanation; do not count it as PASS.
+Superseded by [RELEASE-POLICY.md](RELEASE-POLICY.md). Manual audio tests, hardware matrix, physical latency and same-input comparisons are non-blocking follow-up evidence. Missing measurements remain NOT_TESTED, not PASS. Retain any known serious defect as blocking. No owner kit download or spreadsheet completion required. This document does not authorize production or ads.

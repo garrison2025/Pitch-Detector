@@ -1,0 +1,17 @@
+# Proportionate release policy — 2026-12-12
+Applies to Pitch Detector V1.6 only. The owner declined manual standard-audio testing because of its burden; the subsequent decision replaces mandatory physical-device and same-input competitor measurement with optional evidence. It is not a claim that the original V1.2 A04/A10/A12 real-world targets were met and not authorization to purchase a domain, enable indexing, or add ads.
+
+## Blocking gates
+- Latest applicable build, unit and browser regression checks, essential task flows on desktop/mobile, no known serious functional defects.
+- Security/privacy: no high/critical reported dependency vulnerabilities, no unintended microphone access, audio upload or recording retention; verify permission cleanup, CSP and security headers. Known material security/privacy defects block regardless of test status.
+- SEO: distinct route intent, title/H1/description, internal links and accurate feature descriptions; actual canonical/sitemap/host redirects and robots policy must be checked on the production domain before opening indexing. Conditional practice stays excluded until justified, not a blocker for other routes.
+- Visual usability: existing actual screenshots, automated viewport/accessibility checks and repair of material issues. Formal independent visual approval remains a documented separate outstanding decision, not an excuse to request physical audio testing.
+- Release authorization: confirmed domain/identity, commercial GO or explicit risk exception, and explicit authorization to open indexing. Advertising is separate: publisher authorization, applicable consent/privacy requirements and audio isolation must be satisfied before activation.
+- Any discovered material defect blocks release until fixed or safely scoped out; do not waive known serious failures.
+
+## Non-blocking evidence
+Manual standard-audio playback/recording; exhaustive Windows/macOS/iOS/Android hardware matrix; external/BT microphone matrix; physical p95 latency; real-voice precision studies; same-input competitor accuracy; extended real-device stress runs. These are optional follow-up items, with NOT_TESTED retained where evidence is missing. Do not require owner to download a kit, fill a CSV or execute manual tests. Automated evidence remains mandatory. Do not claim certified accuracy, physical latency, full real-device compatibility or superior competitor precision. Physical checklist remains a reference, not a required work queue. This project-level decision does not automatically change other repositories or the global starter standard.
+
+## Evidence
+98ff8643b6a2579f3fa0d45e9877b71b796b643a: quality 48898301359 PASS (14 unit, 43 browser groups; 13 task-route checks, 43 controls; 12 unique H1/descriptions; 30 fragments). The first-screen reading/cancel regression passed at 320/390/1440 widths including ended tracks, stopped state, restart availability and no saveable result. Last application-changing revision 9a90beccb026d3843c8406898dda59d51571e58a: live 48897582757 PASS. Subsequent test/document changes do not alter application code; exact latest commit deployment has not been separately verified. Security audit: 295 dependency entries, 0 high/critical, 4 moderate, 1 low. No blanket physical certification.
+Status: engineering preview accepted under automated scope; production activation still pending domain and authorization. Freeze scope; no repetitive feature expansion or nonessential testing.
