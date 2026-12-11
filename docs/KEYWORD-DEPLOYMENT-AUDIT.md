@@ -104,3 +104,6 @@ Static route-task review and fresh grouped search spot checks documented in V1.6
 
 ## V1.7 E01–E03
 Linear Hz trace, selected-channel file analysis and playback speed on existing tool routes; copy updated to distinguish selected measurement channel from original playback mix. No keyword status or route changes. New CI pending.
+
+## V1.7 E04/E05/E07
+Beginner listen-and-match, free observed stable range and public issue feedback link added to existing tools. No additional keyword/page scope. Prior E01–E03 fixture and live checks passed; new QA pending.

@@ -108,3 +108,6 @@ Latest tested 98ff864, quality 48898301359 PASS (14 unit / 43 browser), includin
 
 ## V1.7 E01–E03
 Added display-only Hz axis, channel selection/provenance and native slower playback. New stereo/plot/rate regressions pending. Retain proportionate release policy; no owner manual testing.
+
+## V1.7 E04/E05/E07
+3589f99 CI 48900434438 PASS and live 48900434425 PASS. Added explicit listen/match, stable candidate extrema with confirmation, and issue tracker links. New QA pending. No mandatory manual tests, domain/index/ads change. E06 deferred.

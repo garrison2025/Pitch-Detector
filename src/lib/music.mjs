@@ -90,3 +90,17 @@ export function chooseAudioChannel(channels,choice='auto'){
  for(let i=0;i<channels.length;i++){const x=channels[i];let sum=0;for(let j=0;j<x.length;j++){const v=x[j];if(Number.isFinite(v))sum+=v*v}const mean=sum/Math.max(1,x.length);if(mean>power){best=i;power=mean}}
  return best;
 }
+
+// Contiguous valid in-tolerance capture time; missing or uncertain samples break a streak.
+export function advanceStableHit(state,frame,reference,tolerance,weight,maxGap=.3){
+ const at=frame.time,valid=Number.isFinite(at)&&Number.isFinite(weight)&&weight>0&&frame.hz>0&&!frame.corrected&&Math.abs(cents(frame.hz,reference))<=tolerance;
+ if(!valid)return {seconds:0,last:null};
+ const previous=Number.isFinite(state.last)&&at>=state.last&&at-state.last<=maxGap;
+ return {seconds:(previous?state.seconds:0)+weight,last:at};
+}
+// Free range candidates are observed stable estimates, not physiological extrema.
+export function extendRangeCandidates(previous,e){
+ if(!e||!Number.isInteger(e.note)||e.note<24||e.note>96||!Number.isFinite(e.hz)||e.hz<=0||!Number.isFinite(e.duration)||e.duration<.3)return previous;
+ if(previous&&previous.low.a4!==e.a4)return previous;
+ return {low:!previous||e.hz<previous.low.hz?{...e}:previous.low,high:!previous||e.hz>previous.high.hz?{...e}:previous.high};
+}

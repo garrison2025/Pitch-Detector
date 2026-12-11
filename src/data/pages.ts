@@ -74,7 +74,7 @@ export const pages = [
     "sections": [
       [
         "Test Your Vocal Range Online",
-        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The guided range test listens for a fresh stable low note, stops capture for confirmation, then repeats for a comfortable high note. Retry either candidate without forcing your voice. The endpoint evidence shows whether a note came from a stable microphone estimate or an unmeasured manual selection; adjusting one endpoint does not erase the other. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
+        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The guided range test listens for a fresh stable low note, stops capture for confirmation, then repeats for a comfortable high note. Retry either candidate without forcing your voice. Free singing range measurement collects stable observed extremes during one capture; finish and explicitly confirm both candidates. These are comfortable observed notes, not physiological limits. The endpoint evidence shows whether a note came from a stable microphone estimate or an unmeasured manual selection; adjusting one endpoint does not erase the other. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
       ],
       [
         "Vocal Range Calculator",
@@ -320,7 +320,7 @@ export const pages = [
       ],
       [
         "Practice Pitch Accuracy",
-        "Practice one note or a generated major scale. Run a full scale with eight automatically advancing visual targets, then inspect each note's accuracy, coverage, overall hit rate and median pitch error. No reference tone plays during scored capture; listen before starting and stop if a target is uncomfortable. Prepare the lowest overall-hit note for a separate retry or export the results locally. The singing test measures pitch matching only, not rhythm, tone quality, interpretation or overall singing ability. The tool does not encourage a highest-note challenge."
+        "Practice one note or a generated major scale. Beginner listen-and-match mode plays the target with the microphone off, then waits for explicit capture and a 0.6-second continuous in-tolerance match. A successful attempt prepares the next comfortable chromatic target without playing or starting capture automatically. Run a full scale with eight automatically advancing visual targets, then inspect each note's accuracy, coverage, overall hit rate and median pitch error. No reference tone plays during scored capture; listen before starting and stop if a target is uncomfortable. Prepare the lowest overall-hit note for a separate retry or export the results locally. The singing test measures pitch matching only, not rhythm, tone quality, interpretation or overall singing ability. The tool does not encourage a highest-note challenge."
       ],
       [
         "Train Within Your Vocal Range",
