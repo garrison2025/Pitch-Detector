@@ -143,7 +143,7 @@ const benchmark = [
  <nav aria-label="Main tools">{pages.map(p=><a href={p.slug?'/'+p.slug+'/':'/'} aria-current={p.slug===page.slug?'page':undefined}>{p.nav}</a>)}</nav>
  <span class="preview-label">PREVIEW</span>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
  <div class="intro"><div><span class="eyebrow">{'tag' in page?page.tag:'FIELD NOTES'}</span><h1>{page.h1}</h1><p>{page.desc}</p></div>{tool&&<div class="privacy-mark">LOCAL PROCESSING<br/><span>No account · No upload service</span></div>}</div>
  {tool && <Fragment set:html={renderTool(page.kind)} />}
  {tool && 'sections' in page && <div class="reading-guide"><div><span class="eyebrow">FIELD GUIDE</span><h2>Use the tool with confidence</h2></div>{page.sections.map(([heading,body],i)=><section id={'guide-'+page.sectionIds[i]}><h2>{heading}</h2><p>{body}</p>{page.kind==='detector'&&i===4&&<p><a href="/methodology/">Review measured benchmark and limitations</a></p>}{page.kind==='range'&&i===4&&<p><a href="/pitch-matching-test/#practice">Practice within your comfortable singing range</a></p>}{page.kind==='chart'&&i===2&&<p><a href="/#instrument">Identify a note from live sound</a></p>}{page.kind==='voice'&&i===3&&<p><a href="/vocal-range-test/">Measure your comfortable sung range instead</a></p>}{page.kind==='analyzer'&&i===2&&<p><a href="#segment-inspector">Open session inspector</a></p>}</section>)}</div>}
