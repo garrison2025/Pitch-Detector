@@ -14,7 +14,7 @@ export const pages = [
       ],
       [
         "Find a Musical Note by Sound",
-        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note, or use the detected note as the next reference target. The current measured frequency, nearest note reference and chosen target are separate values. Hear detected note plays the nearest reference pitch, not your recorded audio, and stops active measurement before playback. Export session frames. A note finder by voice works on one pitched sound at a time, not a melody transcription or a visual score reader."
+        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Start in Quick detection for immediate note and frequency feedback, or switch to Studio analysis for the full trace, reference keyboard and input settings without restarting capture. The optional two-second microphone check replaces unsaved readings, releases the input and does not retain diagnostic samples as measurements. Use the reference keyboard to choose a target and hear the note, or use the detected note as the next reference target. The current measured frequency, nearest note reference and chosen target are separate values. Hear detected note plays the nearest reference pitch, not your recorded audio, and stops active measurement before playback. Export session frames. A note finder by voice works on one pitched sound at a time, not a melody transcription or a visual score reader."
       ],
       [
         "What Note Am I Singing?",
@@ -146,7 +146,7 @@ export const pages = [
       ],
       [
         "Piano Note Frequencies",
-        "The piano note frequency chart uses equal temperament rather than measuring a real instrument. Middle C (C4) is about 261.626 Hz at A4 = 440 Hz. C sharp and D flat share the same frequency in this tuning system, as do other enharmonic spellings. Actual instruments can use different tuning or stretch."
+        "The piano note frequency chart uses equal temperament rather than measuring a real instrument. Select an octave on the interactive keyboard or use common note presets. The selected note includes its MIDI number, standard 88-key piano index where applicable, and period in milliseconds. Copy the conversion summary or send the nearest supported note to the detector as a target, without starting its microphone. Middle C (C4) is about 261.626 Hz at A4 = 440 Hz. C sharp and D flat share the same frequency in this tuning system, as do other enharmonic spellings. Actual instruments can use different tuning or stretch."
       ],
       [
         "Tuning and Equal Temperament",

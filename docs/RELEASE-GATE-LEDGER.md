@@ -90,3 +90,9 @@ Prior a41be4d passed 13 unit / 37 browser groups (48759692376), live 48759692907
 
 ## V1.6 C07
 Added continuous visual scale with individual capture-window scores, per-note results/CSV, retry preparation and cancellation. Playback regression 48764573681 failed due closed details visible-text assertion; corrected ordering; new CI pending. No release approval.
+
+## V1.6 C01/C02
+6b484c1 14 unit/39 browser PASS, live PASS. Quick/studio view and isolated opt-in two-second check implemented, pending QA. Physical hardware unverified.
+
+## 2026-12-12 integration
+PR #1 eb17194 14 unit / 40 browser groups PASS 48768480902. Main independent animation revision bcb4366 preserved in integration. Chart keyboard and reverse detector handoff tests added; combined CI pending.

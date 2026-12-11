@@ -92,3 +92,9 @@ Added file playback, first-channel waveform, synchronized browser-time cursor, s
 
 ## V1.6 C07
 Full eight-note visual scale run on existing practice module; per-note results and explicit weakest-hit retry. User needs related to match the pitch / sing the note covered without new pages. Independent practice index gate unchanged. New tests pending.
+
+## V1.6 C01/C02
+Quick detector and studio view plus optional microphone preflight support note detection and troubleshooting without new routes or changes to keyword mapping. QA pending.
+
+## V1.6 C08–C10 integration
+Added interactive octave keyboard, note presets, piano metadata, period, numeric conversion copy and reverse target handoff on existing frequency page. Preserve original 12 routes and conditional practice index policy. PR fixture passed, combined motion+quick+chart QA pending. No per-keyword fixed-US SERP claim.

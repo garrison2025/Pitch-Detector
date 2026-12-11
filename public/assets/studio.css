@@ -27,6 +27,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2e33 0%,#11171d 42%);font-f
 
 #source-waveform{width:100%;height:100px;display:block;background:var(--deep);border:1px solid var(--line);border-radius:8px}#source-audio{width:100%;max-width:100%}#file-playback{min-width:0;display:grid;gap:8px}#file-playback .source-loop{flex-direction:row;align-items:center}#file-playback .source-loop input{width:20px;min-height:24px}#source-events button{min-height:44px}#file-playback .table-wrap{max-height:360px;overflow:auto}
 
+.detector-view{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.detector-view h2{margin:0;font-size:20px}.detector-view p{margin:4px 0 0;color:var(--muted);font-size:13px}#instrument[data-view=quick] .instrument-grid{display:block;min-height:0}#instrument[data-view=quick] .reading{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;padding:24px 16px;border:0}#instrument[data-view=quick] .reading .intonation,#instrument[data-view=quick] .reading .meter,#instrument[data-view=quick] .reading .tiny-stats{width:min(100%,420px)}#instrument[data-view=quick] .reading .inline{justify-content:center}#instrument[data-view=quick] #target-reference{display:none}.mic-check{padding:12px 20px;border-top:1px solid var(--line)}.mic-check summary{cursor:pointer;color:var(--mint);min-height:44px;padding-block:10px}.mic-check p{overflow-wrap:anywhere}@media(max-width:620px){.detector-view{padding:12px}.detector-view .inline{width:100%}.detector-view .inline button{flex:1}.mic-check{padding:10px 12px}#instrument[data-view=quick] .reading{padding:16px 12px}}
+
+
+
 /* State-aware instrument feedback; no decorative loops and no delayed output. */
 @media(prefers-reduced-motion:no-preference){
  .signal-dot{transition:background-color 150ms ease,box-shadow 150ms ease}
@@ -34,3 +38,5 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2e33 0%,#11171d 42%);font-f
  .intonation-gauge #intonation-needle{transition:left 100ms ease-out,background-color 120ms ease,box-shadow 120ms ease}
 }
 @media(prefers-reduced-motion:reduce){.signal-dot,.transport button,.keyboard button,.intonation-gauge #intonation-needle{transition:none!important}}
+
+.chart-keyboard-panel{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.chart-keyboard-panel h2{font-size:19px;margin:0 0 8px}.chart-keyboard-panel label{max-width:180px}.chart-keyboard-panel .keyboard{margin:10px 0;max-width:100%;overflow-x:auto}.chart-keyboard-panel .keyboard button{flex:1 0 35px}.chart-keyboard-panel .inline{flex-wrap:wrap}
