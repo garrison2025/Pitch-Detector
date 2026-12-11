@@ -96,3 +96,6 @@ Added continuous visual scale with individual capture-window scores, per-note re
 
 ## 2026-12-12 integration
 PR #1 eb17194 14 unit / 40 browser groups PASS 48768480902. Main independent animation revision bcb4366 preserved in integration. Chart keyboard and reverse detector handoff tests added; combined CI pending.
+
+## C12 — 2026-12-12
+Task ownership review completed, new static feature audit pending; integrated 66ab8d7 live PASS 48896151755, combined browser run 48896151846 not final at inspection. No blanket pass or production GO. See V1.6-KEYWORD-TASK-REVIEW.md.

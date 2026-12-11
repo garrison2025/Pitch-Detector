@@ -98,3 +98,6 @@ Quick detector and studio view plus optional microphone preflight support note d
 
 ## V1.6 C08–C10 integration
 Added interactive octave keyboard, note presets, piano metadata, period, numeric conversion copy and reverse target handoff on existing frequency page. Preserve original 12 routes and conditional practice index policy. PR fixture passed, combined motion+quick+chart QA pending. No per-keyword fixed-US SERP claim.
+
+## V1.6 C12 — 2026-12-12
+Static route-task review and fresh grouped search spot checks documented in V1.6-KEYWORD-TASK-REVIEW.md. All source statuses preserved, no claim of per-keyword SERP verification or rankings. Automated 11 feature group presence/intent gate added to existing audit, no production index policy changes. Integrated live 48896151755 PASS; full browser CI and new static audit pending at inspection.

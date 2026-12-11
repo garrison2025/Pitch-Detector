@@ -38,3 +38,146 @@ const practice=htmlByRoute.get('/pitch-matching-test/');
 assert.ok(practice.includes('id="guide-match-target"')&&practice.includes('id="practice"'));
 assert.ok(!existsSync('dist/sitemap.xml'));
 console.log('SEO_INTENT_AUDIT '+JSON.stringify({uniqueDescriptions:descSeen.size,uniqueH1:h1Seen.size,toolTitles:Object.keys(primaryTitles).length,fragmentLinks,conditionalPractice:true,previewProtected:true}));
+
+// V1.6 task ownership: static presence and visible-language checks, not SERP or functional test claims.
+const enhancementContract=[
+  {
+    "id": "C01",
+    "route": "/",
+    "controls": [
+      "view-quick",
+      "view-studio",
+      "start",
+      "current-note"
+    ],
+    "phrase": "Quick detection"
+  },
+  {
+    "id": "C02",
+    "route": "/",
+    "controls": [
+      "mic-check-start",
+      "mic-check-stop",
+      "mic-check-result"
+    ],
+    "phrase": "microphone check"
+  },
+  {
+    "id": "C03",
+    "route": "/vocal-range-test/",
+    "controls": [
+      "range-guide-start",
+      "range-guide-confirm",
+      "range-guide-retry",
+      "range-guide-cancel"
+    ],
+    "phrase": "guided range test"
+  },
+  {
+    "id": "C04",
+    "route": "/voice-hz-test/",
+    "controls": [
+      "voice-test-start",
+      "voice-test-duration",
+      "p10",
+      "p90"
+    ],
+    "phrase": "standardized reading test"
+  },
+  {
+    "id": "C05",
+    "route": "/voice-hz-test/",
+    "controls": [
+      "voice-test-save",
+      "voice-compare-rows",
+      "voice-test-export",
+      "voice-test-clear"
+    ],
+    "phrase": "three eligible summaries"
+  },
+  {
+    "id": "C06",
+    "route": "/voice-pitch-analyzer/",
+    "controls": [
+      "source-audio",
+      "source-waveform",
+      "source-seek"
+    ],
+    "phrase": "browser-time cursor"
+  },
+  {
+    "id": "C07",
+    "route": "/pitch-matching-test/",
+    "controls": [
+      "scale-start",
+      "scale-results",
+      "scale-retry",
+      "scale-export"
+    ],
+    "phrase": "eight automatically advancing visual targets"
+  },
+  {
+    "id": "C08",
+    "route": "/note-frequency-chart/",
+    "controls": [
+      "chart-detector",
+      "chart-handoff"
+    ],
+    "phrase": "send the nearest supported note"
+  },
+  {
+    "id": "C08",
+    "route": "/",
+    "controls": [
+      "lookup-detected"
+    ],
+    "phrase": "Convert measured Hz"
+  },
+  {
+    "id": "C08",
+    "route": "/vocal-range-test/",
+    "controls": [
+      "practice-range"
+    ],
+    "phrase": "Transfer selected bounds"
+  },
+  {
+    "id": "C09",
+    "route": "/note-frequency-chart/",
+    "controls": [
+      "chart-keyboard",
+      "chart-key-octave",
+      "chart-midi",
+      "chart-piano",
+      "chart-period"
+    ],
+    "phrase": "interactive keyboard"
+  },
+  {
+    "id": "C10",
+    "route": "/note-frequency-chart/",
+    "controls": [
+      "chart-share",
+      "chart-share-link",
+      "chart-copy-result",
+      "chart-copy-text"
+    ],
+    "phrase": "Copy a conversion link"
+  },
+  {
+    "id": "C11",
+    "route": "/voice-pitch-analyzer/",
+    "controls": [
+      "source-play-selection",
+      "source-loop",
+      "source-events",
+      "source-event-csv"
+    ],
+    "phrase": "stable note events"
+  }
+];
+let enhancementControls=0;
+for(const item of enhancementContract){const html=htmlByRoute.get(item.route);assert.ok(html,item.route);for(const id of item.controls){assert.ok(html.includes('id="'+id+'"'),item.id+' '+item.route+' missing '+id);enhancementControls++;}assert.ok(html.toLowerCase().includes(item.phrase.toLowerCase()),item.id+' missing task explanation '+item.phrase);}
+assert.equal(new Set(enhancementContract.map(x=>x.id)).size,11);
+assert.ok(htmlByRoute.get('/pitch-matching-test/').includes('content="noindex, follow"'));
+console.log('V16_TASK_AUDIT '+JSON.stringify({featureGroups:11,taskRouteChecks:enhancementContract.length,controlChecks:enhancementControls,conditionalPractice:true,scope:'static presence only'}));
