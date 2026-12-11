@@ -1,4 +1,4 @@
-import {hz,note} from '../../public/assets/music.mjs';
+import {hz,note} from './music.mjs';
 const notes = (min=36,max=84,selected=69)=>Array.from({length:max-min+1},(_,i)=>min+i).map(n=>'<option value="'+n+'"'+(n===selected?' selected':'')+'>'+note(n)+'</option>').join('');
 const button=(id,label,cls='')=>'<button type="button" id="'+id+'" class="'+cls+'">'+label+'</button>';
 const metric=(id,label,unit='')=>'<div class="metric"><span>'+label+'</span><strong id="'+id+'">—</strong><small>'+unit+'</small></div>';
