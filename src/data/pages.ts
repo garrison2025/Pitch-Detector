@@ -10,23 +10,23 @@ export const pages = [
     "sections": [
       [
         "Real-Time Pitch Detector",
-        "Start your microphone and sing or hum one sustained note. The current fundamental frequency, nearest musical note and cents offset update as the signal changes."
+        "Use the online pitch detector to measure pitch from one steady sound. The pitch meter shows its fundamental frequency in Hz, nearest musical note, and cents offset. Start the microphone, or try the clearly labeled synthetic demo before granting access. The tool estimates one periodic source, not a whole chord, song key or polyphonic transcription."
       ],
       [
         "Find a Musical Note by Sound",
-        "The note finder compares the measured frequency with equal-tempered notes using your chosen A4 reference. It is intended for a single pitched source, not chords or song transcription."
+        "If you are asking “what note is this?”, use the note finder to identify a sustained note played, sung or hummed. The note identifier compares the measured frequency against twelve-tone equal temperament with an adjustable A4 reference. Use the reference keyboard to choose a target and hear the note; copy the measured result or export session frames."
       ],
       [
         "What Note Am I Singing?",
-        "Sing a comfortable note, or try a short hum. Compare your result with the reference keyboard. A jump of an octave can happen when harmonics are stronger than the fundamental."
+        "For singing or humming, begin with a comfortable sustained note. A voice note detector estimates fundamental frequency, not lyrics or vocal quality. A reading of A4 at 440 Hz is an example, not a result until you measure your own sound. Use the vocal pitch detector to check changes as you move between notes."
       ],
       [
         "Check Your Pitch Against a Target",
-        "Choose a reference note and adjust the tolerance. A target error of 1,200 cents is an octave, even when the note name is the same. This tool provides feedback; it does not modify or auto-tune your voice."
+        "Use the voice pitch test to compare a single note against a chosen reference. A positive target error means sharp relative to the target and a negative error means flat. A 1,200-cent error is an octave. This pitch checker gives measurement feedback; it does not automatically tune, shift or repair the recording."
       ],
       [
         "Accuracy and Microphone Troubleshooting",
-        "Use a quiet room, a steady sound and a comfortable distance from your microphone. If the pitch finder struggles with a low note, switch to Stable mode, which uses a longer analysis window. Low signal or uncertain periodicity is shown as unavailable rather than as a guessed note. Browser permissions and device settings affect results. The methodology page reports synthetic noise tests and their limitations."
+        "For pitch recognition online, allow microphone permission, use a steady tone and choose a quiet input. Stable mode uses a longer analysis window; fast mode favors responsiveness. Clarity measures periodicity rather than a probability of correctness. If input is weak or uncertain, no reliable note is shown. Review the methodology benchmark for synthetic noise performance and limitations."
       ]
     ],
     "faq": [
@@ -50,6 +50,13 @@ export const pages = [
         "Is audio uploaded?",
         "This preview processes audio in your browser and includes no advertising or upload service."
       ]
+    ],
+    "sectionIds": [
+      "live-pitch",
+      "note-by-sound",
+      "singing-note",
+      "target-pitch",
+      "signal-quality"
     ]
   },
   {
@@ -63,23 +70,23 @@ export const pages = [
     "sections": [
       [
         "Test Your Vocal Range Online",
-        "Measure your comfortable low and high notes separately. Sustain each note without forcing your voice and confirm the detected endpoint. You can repeat either endpoint."
+        "Use the free vocal range test to find your comfortable singing range without forcing your voice. Start the microphone and sustain your lowest comfortable note; capture that endpoint once stable. Repeat at the high end, then confirm or adjust each endpoint independently. The vocal range finder is a measurement aid, not a comprehensive singing assessment."
       ],
       [
         "Vocal Range Calculator",
-        "Enter two notes manually to calculate the distance in semitones and octaves. The distance is based on note numbers, not a judgment of singing skill."
+        "If you already know your endpoints, select them manually. The voice range calculator subtracts the low MIDI note number from the high note number to report semitones and octaves. C3 to C5 equals 24 semitones, or two octaves. A default example is not your measured range."
       ],
       [
         "Vocal Range Chart",
-        "The chromatic range keyboard highlights the span between your selected low and high notes. Reference tones can help you identify endpoints. For example, C3 to C5 covers 24 semitones, or two octaves. A default example is not a measured result."
+        "The chromatic voice range chart highlights the notes between your low and high selections. Listen to endpoint reference tones and compare their positions. The chart and printable result reflect the selected endpoints; they do not infer how comfortably every intervening note can be sung."
       ],
       [
         "Compare Common Voice Types",
-        "Typical ranges overlap substantially. Comfortable range, tessitura, timbre and training all matter; a range test alone cannot determine your voice type."
+        "A voice type test based on range alone cannot classify a singer reliably. Common vocal types include soprano, mezzo-soprano, contralto, tenor, baritone and bass. The soprano range, baritone vocal range and bass vocal range examples are approximate overlapping teaching references, not fixed biological limits. Tessitura, timbre, technique and comfort also matter. Do not use these ranges as a sex or health classifier."
       ],
       [
         "How to Find Your Singing Range",
-        "Warm up gently, stay within your comfortable voice and stop if singing feels uncomfortable. Repeat measurements under similar conditions."
+        "To discover your vocal range, warm up gently, sustain a comfortable note, then repeat the measurement at each endpoint. Stop if singing feels uncomfortable. A vocal range test can vary with fatigue, technique and microphone conditions. Retest under similar conditions instead of pushing for the highest possible note."
       ]
     ],
     "faq": [
@@ -103,6 +110,13 @@ export const pages = [
         "Why do results vary?",
         "Warm-up, technique, fatigue, room noise and microphone quality may affect a measurement."
       ]
+    ],
+    "sectionIds": [
+      "measure-range",
+      "range-calculator",
+      "range-chart",
+      "voice-type-reference",
+      "find-singing-range"
     ]
   },
   {
@@ -116,23 +130,23 @@ export const pages = [
     "sections": [
       [
         "Music Note Frequency Table",
-        "The table lists equal-tempered note frequencies across octaves, with A4 set to 440 Hz by default."
+        "The music note frequency chart lists equal-tempered notes from C0 to B8. Each row identifies the note, octave, MIDI number and frequency in hertz. Use the octave filter, print the table or download the selected rows as CSV. A note name without an octave is ambiguous: A3 is 220 Hz, A4 is 440 Hz and A5 is 880 Hz at the default reference."
       ],
       [
         "Note to Frequency Calculator",
-        "Choose a note and octave to calculate its frequency. Changing A4 scales every frequency proportionally."
+        "Choose a note and octave to convert notes to Hz. Changing the A4 reference changes every frequency proportionally. With A4 = 440 Hz, C3 is about 130.813 Hz, C4 is 261.626 Hz and E4 is 329.628 Hz. A4 = 442 Hz is a different tuning reference, not a different note name."
       ],
       [
         "Frequency to Note Converter",
-        "Enter a positive frequency to find its nearest note and the offset in cents."
+        "Enter a positive frequency to use the Hz to note converter. The tool returns the nearest MIDI note and its cents offset in twelve-tone equal temperament. At A4 = 440 Hz, 128 Hz is nearest C3 (about −37.6 cents). The result is a mathematical conversion, not a microphone measurement."
       ],
       [
         "Piano Note Frequencies",
-        "Middle C is approximately 261.626 Hz at A4 = 440 Hz. Enharmonic spellings represent the same frequency in twelve-tone equal temperament."
+        "The piano note frequency chart uses equal temperament rather than measuring a real instrument. Middle C (C4) is about 261.626 Hz at A4 = 440 Hz. C sharp and D flat share the same frequency in this tuning system, as do other enharmonic spellings. Actual instruments can use different tuning or stretch."
       ],
       [
         "Tuning and Equal Temperament",
-        "For MIDI note number n, frequency = A4 × 2^((n−69)/12). A cent is one hundredth of a semitone. The reference table can be downloaded or printed."
+        "For MIDI note number n, frequency = A4 × 2^((n−69)/12). To convert frequency to pitch, compute 69 + 12 log2(f/A4). A cent is one hundredth of a semitone; twelve semitones equal one octave. This pitch frequency chart assumes twelve-tone equal temperament, not every historical tuning system."
       ]
     ],
     "faq": [
@@ -156,6 +170,13 @@ export const pages = [
         "Are enharmonic notes equal in frequency?",
         "Yes in twelve-tone equal temperament."
       ]
+    ],
+    "sectionIds": [
+      "frequency-table",
+      "note-to-frequency",
+      "frequency-to-note",
+      "piano-frequencies",
+      "equal-temperament"
     ]
   },
   {
@@ -169,19 +190,19 @@ export const pages = [
     "sections": [
       [
         "Measure Your Voice Frequency",
-        "Read a short sentence naturally or sustain a comfortable sound. The tool measures the periodic fundamental frequency in hertz."
+        "Use the voice Hz test to measure the fundamental frequency of a speaking voice. Read a short sentence naturally or sustain a comfortable sound. The voice frequency test shows values in hertz and the valid voiced time. It is not a test of vocal health, identity or loudness."
       ],
       [
         "Voice Frequency Distribution",
-        "Review the median, lower and upper quartiles and valid voiced duration. Unvoiced consonants and uncertain frames do not contribute to the frequency statistic."
+        "The voice frequency analyzer reports the median and lower and upper quartiles of valid periodic frames. These describe the measured voice frequency range during the session, not the complete singing range of a person. Unvoiced consonants and uncertain frames do not contribute to the frequency distribution."
       ],
       [
         "How Deep Is My Voice?",
-        "A lower measured fundamental means a lower pitch, not a reliable judgment of identity, attractiveness or vocal health."
+        "A deep voice test can be interpreted as a measurement of fundamental frequency: a lower measured frequency corresponds to lower pitch. There is no universal voice deepness score or objective attractiveness category. The lowest stable estimate is based on consecutive valid frames and does not establish a physiological limit."
       ],
       [
         "Understanding Fundamental Frequency",
-        "A voice contains harmonics and unvoiced sounds. The fundamental frequency is different from loudness, formants and timbre."
+        "When asking what frequency is human voice, distinguish the fundamental from its harmonics, formants and unvoiced sounds. Fundamental frequency changes with intonation and context. A voice octave range measured while speaking is different from a comfortable singing range. A digital input level in dBFS is not a calibrated sound pressure level."
       ]
     ],
     "faq": [
@@ -205,6 +226,12 @@ export const pages = [
         "Does the test measure loudness?",
         "The input meter reports digital signal level in dBFS, not calibrated sound pressure."
       ]
+    ],
+    "sectionIds": [
+      "measure-voice",
+      "voice-distribution",
+      "voice-depth",
+      "fundamental-frequency"
     ]
   },
   {
@@ -218,19 +245,19 @@ export const pages = [
     "sections": [
       [
         "Live Vocal Pitch Monitor",
-        "Capture a single pitched source and view its time-series. Gaps represent missing or uncertain measurements."
+        "The voice pitch analyzer tracks one periodic source over time. Use the live vocal pitch monitor to see pitch changes, missing frames and recorded measurements. The pitch tracker can display the musical-note scale or cents relative to the current target; it is not a chord detector or automatic pitch correction tool."
       ],
       [
         "Analyze an Audio File",
-        "Select a local single-voice or single-instrument recording. File decoding depends on your browser. No upload is performed."
+        "Select a local single-voice or single-instrument file for pitch analysis. The decoder reads the first channel and accepts formats supported by your browser, subject to displayed limits. The file stays local; no server upload is required. Recording and download are explicit actions."
       ],
       [
         "Track Pitch Over Time",
-        "Switch between a musical-note scale and target error, select the display window, and inspect recorded frames. After stopping the vocal pitch monitor, choose an exact time interval to calculate its median frequency, captured-frame coverage and median target error. Manual octave corrections are labeled and preserve original frequencies."
+        "Use the pitch monitor window controls or stop the session and select a precise time interval. Inspect median frequency, captured-frame coverage and recorded-target error. Octave corrections are manual edits to the analysis, labeled as such; the original measured frequency is retained."
       ],
       [
         "Compare and Export Sessions",
-        "Save a session explicitly, compare it with another local session and export measured frames. Stored sessions are limited to the device."
+        "Save a session explicitly to your browser, then select it to compare by relative time. The pitch recorder can export measurements as CSV and the plot as PNG, while JSON backup preserves the local archive. The comparison applies the current target; compare sessions recorded with similar settings."
       ]
     ],
     "faq": [
@@ -254,6 +281,12 @@ export const pages = [
         "Can I export the analysis?",
         "CSV and plot PNG export are available for captured data."
       ]
+    ],
+    "sectionIds": [
+      "live-monitor",
+      "audio-file",
+      "pitch-track",
+      "session-compare"
     ]
   },
   {
@@ -267,23 +300,23 @@ export const pages = [
     "sections": [
       [
         "Match the Pitch",
-        "Choose a comfortable target note, hear the reference tone, stop playback, and sing the note."
+        "Choose a target note, hear the reference, stop playback and sing the note. Match the pitch within the selected tolerance and duration. The pitch matching test measures the frequency difference, including octave errors."
       ],
       [
         "Sing the Note",
-        "Set your tolerance and duration. An octave error is not counted as a correct match."
+        "Use a comfortable target and repeat a sustained note. Correctly singing the note name in a different octave is not a correct target match. Reference playback and microphone measurement are separated."
       ],
       [
         "Practice Pitch Accuracy",
-        "Repeat single notes or try an original scale sequence. This measures pitch matching, not overall singing ability."
+        "Practice one note or a generated major scale. The singing test measures pitch matching only, not rhythm, tone quality, interpretation or overall singing ability. The tool does not encourage a highest-note challenge."
       ],
       [
         "Train Within Your Vocal Range",
-        "Choose a comfortable range and use simple generated exercises. Listen to interval pairs and identify their semitone distance."
+        "Select a comfortable low and high note before generating a sequence. For interval listening, hear two reference tones and enter their distance in semitones without needing a microphone."
       ],
       [
         "Understand Your Results",
-        "Accuracy is matched voiced time divided by valid voiced time. Coverage is valid time divided by the exercise duration. Overall hit rate uses the full exercise window."
+        "Accuracy uses matching voiced time divided by valid voiced time. Coverage uses valid voiced time divided by the scheduled exercise duration. Overall hit rate uses matching voiced time divided by the full exercise duration. Low coverage can make a high accuracy percentage misleading."
       ]
     ],
     "faq": [
@@ -307,6 +340,13 @@ export const pages = [
         "Is this a complete singing assessment?",
         "No. It does not assess tone, rhythm, technique or expression."
       ]
+    ],
+    "sectionIds": [
+      "match-target",
+      "sing-note",
+      "practice-accuracy",
+      "comfortable-range",
+      "practice-results"
     ]
   }
 ];

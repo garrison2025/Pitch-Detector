@@ -1,0 +1,23 @@
+# V1.3 keyword implementation audit — 2026-12-11
+Source: exact 865-row V1.3 matrix supplied in conversation. Validated unique keyword and 24 fields per row. Status totals: 493 MAP, 7 CONDITIONAL, 145 DEFER, 220 EXCLUDE. All 500 MAP/CONDITIONAL rows evaluated against page text and mapped to a content/task module by deterministic lexical rules, with conservative flags from original ambiguous reasons. This is a static semantic/lexical audit, not manual 500-SERP review, no ranking or coverage guarantee. No source CSV, private metrics or full terms copied to public repo. V1.3 source statuses preserved; flags are implementation caveats, not new official business decisions. 
+Exact-phrase diagnostic compares normalized title, H1, description, headings, body and FAQ before/after; it is not a coverage KPI or target to stuff keywords. All 145 DEFER and 220 EXCLUDE stay outside active SEO targeting.
+| Route | Planned words | Exact phrase before | Exact phrase after | Task mapped | Reference only | Mixed / octave ambiguity | Conditional | Out-of-scope conditional |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| / | 130 | 7 | 17 | 110 | 0 | 20 | 0 | 0 |
+| /note-frequency-chart/ | 176 | 16 | 19 | 138 | 0 | 38 | 0 | 0 |
+| /pitch-matching-test/ | 7 | 2 | 3 | 0 | 0 | 0 | 6 | 1 |
+| /vocal-range-test/ | 136 | 8 | 19 | 114 | 13 | 9 | 0 | 0 |
+| /voice-hz-test/ | 32 | 6 | 10 | 18 | 14 | 0 | 0 | 0 |
+| /voice-pitch-analyzer/ | 19 | 4 | 7 | 13 | 0 | 6 | 0 | 0 |
+## Task modules and counts
+- /: live-pitch 37; note-by-sound 39; singing-note 35; target-pitch 19
+- /note-frequency-chart/: frequency-table 95; note-to-frequency 46; frequency-to-note 17; piano-frequencies 18
+- /pitch-matching-test/: sing-note 3; match-target 3; practice-accuracy 1
+- /vocal-range-test/: measure-range 50; range-chart 6; voice-type-reference 23; find-singing-range 51; range-calculator 6
+- /voice-hz-test/: measure-voice 14; voice-depth 8; fundamental-frequency 7; voice-distribution 3
+- /voice-pitch-analyzer/: live-monitor 12; session-compare 1; pitch-track 6
+## Decisions
+- All existing six route primaries retained (conditional match the pitch). Added useful worked examples and task-specific copy. No new URLs or keyword stuffing.
+- Voice type/deep voice terms are reference only: range or F0 is not a comprehensive classification. Ambiguous frequency names require octave and tuning context. Mixed-intent terms remain for US SERP verification. Highest note game does not match safe comfortable-range training; do not target. Conditional page remains noindex.
+- Actual static page schema WebApplication, without fake ratings/prices/claims; contextual task links and unique guide anchors. Production canonical, sitemap, host redirects and GSC remain gated until owner provides verified custom domain and release authorization. Preview meta and HTTP noindex retained. 
+- Prior UI/QA run 48736601783 completed success, 6 unit and 16 browser test groups. This change needs fresh CI. Real hardware, final visual approval and precise SERP validation still open.
