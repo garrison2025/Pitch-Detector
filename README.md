@@ -9,3 +9,6 @@ Framework: Astro (static); build command `npm run build`; output directory `dist
 
 ## Scope
 Five core tools plus one conditional practice route. See docs/BUILD-INTAKE.md, docs/SEO-GEO-PROJECT-BRIEF.md and docs/RELEASE.md for source and limitations. Owner authorized implementation 2026-12-11; not a production release approval.
+
+## Release preparation
+See [production release preparation](docs/PRODUCTION-PREPARATION.md). After building, `node tools/release-rehearsal.mjs` tests reserved-host canonical and sitemap logic without changing dist. `node tools/dependency-review.mjs` inventories the lock and checks the npm advisory service at build time. Reports are written to release-evidence, not the public site. No production host or indexing approval is configured.

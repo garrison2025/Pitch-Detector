@@ -25,6 +25,17 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run audit
+      - name: Rehearse production SEO without changing preview
+        run: node tools/release-rehearsal.mjs
+      - name: Dependency inventory and vulnerability review
+        run: node tools/dependency-review.mjs
+      - name: Upload release rehearsal evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-rehearsal-evidence
+          path: release-evidence/
+          retention-days: 7
       - name: Install browser engines
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Browser checks with synthetic audio fixture
