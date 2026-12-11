@@ -44,3 +44,19 @@ export function intervalQuestion({low,high,max=12,direction='up',seed=1,index=0}
  const semitones=1+Math.floor(random()*Math.min(max,high-low)),root=low+Math.floor(random()*(high-low-semitones+1));const down=direction==='down'||direction==='both'&&random()<.5;
  return {first:down?root+semitones:root,second:down?root:root+semitones,semitones,direction:down?'down':'up'};
 }
+
+// Plot-only causal median; gaps, edited frames and genuine note transitions reset the filter.
+export function displayPitchSeries(frames,enabled=false){
+ if(!enabled)return frames.map(f=>f.hz);let buf=[],last=null;
+ return frames.map(f=>{if(!(f.hz>0)){buf=[];last=null;return 0}if(!last||f.time-last.time>.3||f.time<last.time||Math.abs(cents(f.hz,last.hz))>100||f.corrected||last.corrected)buf=[];buf.push(f.hz);if(buf.length>3)buf.shift();last=f;const s=buf.slice().sort((a,b)=>a-b);return s.length===3?s[1]:f.hz});
+}
+export function periodAlternatives(raw,candidates){
+ if(!(raw>0)||!Array.isArray(candidates))return [];
+ return candidates.filter(c=>Number.isFinite(c?.hz)&&c.hz>=55&&c.hz<=2000&&Number.isFinite(c.clarity)&&c.clarity>=0&&c.clarity<=1&&Math.abs(cents(c.hz,raw))>30).slice(0,5).map(c=>({hz:c.hz,clarity:c.clarity}));
+}
+export function comparisonAnchor(current,saved,kind='start',target=440){
+ if(!current.length||!saved.length)return null;
+ if(kind==='start')return current[0].time-saved[0].time;
+ const find=data=>data.find(f=>f.target>0&&Math.abs(cents(f.target,target))<=25);
+ const a=find(current),b=find(saved);return a&&b?a.time-b.time:null;
+}
