@@ -42,3 +42,9 @@ body{background:radial-gradient(ellipse at 50% 0%,#1b2e33 0%,#11171d 42%);font-f
 .chart-keyboard-panel{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:8px}.chart-keyboard-panel h2{font-size:19px;margin:0 0 8px}.chart-keyboard-panel label{max-width:180px}.chart-keyboard-panel .keyboard{margin:10px 0;max-width:100%;overflow-x:auto}.chart-keyboard-panel .keyboard button{flex:1 0 35px}.chart-keyboard-panel .inline{flex-wrap:wrap}
 
 .voice-reading-controls{align-items:end;flex-wrap:wrap}.voice-reading-controls label{min-width:108px}.voice-reading-controls button{min-height:44px}#voice-passage{padding:12px 14px;border-left:3px solid var(--mint);background:#111d22;border-radius:6px;line-height:1.65}#voice-reading-task .inline a{padding:10px 4px;font-size:13px}@media(max-width:620px){.voice-reading-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px}.voice-reading-controls button:last-child{grid-column:1/-1}.voice-reading-controls label{min-width:0}#voice-reading-task h2{font-size:23px}}
+
+/* Keep inline links recognizable without relying on hue; reserve plain links for explicit navigation and cards. */
+main p a,main li a{ text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.08em }
+main p a:hover,main li a:hover{text-decoration-thickness:.14em}
+/* The viewport scroll container is the document root, not body in standards mode. */
+@media(max-width:620px){html:has(body:is([data-capture="mic"],[data-capture="demo"],[data-capture="file"],[data-capture="requesting"],[data-capture="paused"])){scroll-padding-bottom:165px}}
