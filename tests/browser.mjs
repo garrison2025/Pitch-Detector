@@ -51,6 +51,20 @@ try{
   }
  });
  await test('explicit IndexedDB save, compare, JSON export and clear',async()=>{await p.locator('#save-session').click();await waitText(p,'history-summary','Saved locally');assert.equal(await p.locator('#compare option').count(),2);await p.locator('#compare').selectOption({index:1});await waitText(p,'plot-caption','Blue = saved session');const dl=p.waitForEvent('download');await p.locator('#export-session').click();const d=await dl;const j=JSON.parse(await readFile(await d.path(),'utf8'));assert.equal(j.version,1);assert.equal(j.sessions.length,1);assert.ok(j.sessions[0].frames.length);p.once('dialog',d=>d.accept());await p.locator('#clear-session').click();await p.waitForFunction(()=>/^0 saved sessions\b/.test(document.getElementById('history-summary')?.textContent||''),null,{timeout:15000});assert.equal(await p.locator('#compare option').count(),1)});
+ await test('frequency conversion results precede keyboard and reference filters',async()=>{
+  const c=await browser.newContext({viewport:{width:390,height:844}}),q=await c.newPage();
+  try{
+   for(const width of [320,390,1440]){
+    await q.setViewportSize({width,height:844});await q.goto(url+'/note-frequency-chart/');
+    assert.ok(await q.evaluate(()=>{const result=document.getElementById('note-hz'),keyboard=document.getElementById('chart-keyboard'),filter=document.getElementById('pitch-class');return !!(result.compareDocumentPosition(keyboard)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(keyboard.compareDocumentPosition(filter)&Node.DOCUMENT_POSITION_FOLLOWING)&&document.documentElement.scrollWidth<=innerWidth+2}));
+    await q.locator('#chart-note').selectOption('69');await waitText(q,'note-hz','440.000');
+    await q.locator('#chart-hz').fill('880');await waitText(q,'nearest-note','A5');
+    const b=await q.locator('#note-hz').boundingBox();assert.ok(b&&b.y>=0&&b.y+b.height<=844,'conversion result below initial viewport at '+width);
+    await q.screenshot({path:resolve(out,'conversion-first-'+width+'.png'),fullPage:false});
+    await q.locator('#octave').selectOption('4');assert.equal(await q.locator('#frequency-rows tr:visible').count(),12);
+   }
+  }finally{await c.close()}
+ });
  await test('frequency chart and conversion',async()=>{await p.goto(url+'/note-frequency-chart/');await p.locator('#chart-note').selectOption('69');await waitText(p,'note-hz','440.000');await p.locator('#chart-hz').fill('880');await waitText(p,'nearest-note','A5');await p.locator('#octave').selectOption('4');assert.equal(await p.locator('#frequency-rows tr:visible').count(),12);await p.locator('#chart-a4').fill('442');await waitText(p,'note-hz','442.000');const dl=p.waitForEvent('download');await p.locator('#chart-csv').click();assert.ok((await readFile(await (await dl).path(),'utf8')).split('\n').length===13)});
  await test('manual range, fake microphone capture and independent endpoint',async()=>{await p.goto(url+'/vocal-range-test/');await p.locator('#low-note').selectOption('48');await p.locator('#high-note').selectOption('72');await waitText(p,'range-span','24');await p.locator('#start').click();await waitText(p,'status','Listening');await waitText(p,'current-note','A4');await p.waitForTimeout(600);await p.locator('#capture-low').click();await waitText(p,'range-status','Captured low endpoint A4');assert.equal(await p.locator('#high-note').inputValue(),'72');assert.equal(await p.locator('#range-span').innerText(),'3');await p.locator('#stop').click();await waitText(p,'status','Stopped')});
  await test('voice frequency statistics on virtual audio device',async()=>{await p.goto(url+'/voice-hz-test/');await p.locator('#start').click();await waitText(p,'current-note','A4');await p.waitForFunction(()=>{const n=parseFloat(document.getElementById('median').textContent);return n>430&&n<450});await p.locator('#stop').click()});

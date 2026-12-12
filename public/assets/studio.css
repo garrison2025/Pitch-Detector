@@ -75,3 +75,14 @@ main p a:hover,main li a:hover{text-decoration-thickness:.14em}
  #instrument[data-view=quick] .reading #copy{justify-self:stretch}
  #instrument[data-view=quick] .reading .inline{justify-content:flex-start}
 }
+
+/* Frequency conversion: inputs and results form one working area, table filters stay with table. */
+.chart-heading h2{margin:5px 0 6px;font-size:clamp(21px,3vw,30px)}
+.chart-heading p{font-size:14px}
+.chart-converter{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
+.chart-results{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px;padding:14px;border:1px solid #526b70;border-radius:10px;background:#10191e}
+.chart-results .metric{min-width:0;overflow-wrap:anywhere}
+.chart-results .metric:first-child strong,.chart-results .metric:nth-child(2) strong{color:var(--mint);font-size:clamp(23px,3vw,36px)}
+.chart-table-heading{margin-top:24px!important}
+.chart-filters{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
+@media(max-width:620px){.chart-converter{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chart-converter label:first-child{grid-column:1/-1}.chart-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.chart-results .metric strong{font-size:19px}.chart-results .metric:first-child strong,.chart-results .metric:nth-child(2) strong{font-size:24px}.chart-results .metric small{font-size:11px}}
