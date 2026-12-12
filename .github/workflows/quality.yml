@@ -29,6 +29,8 @@ jobs:
         run: node tools/release-rehearsal.mjs
       - name: Validate isolated candidate for confirmed domain
         run: node tools/release-rehearsal.mjs --prepare https://vocalpitchtools.com
+      - name: Verify automatic production and preview selection
+        run: node tests/release-build.mjs
       - name: Dependency inventory and vulnerability review
         run: node tools/dependency-review.mjs
       - name: Upload release rehearsal evidence

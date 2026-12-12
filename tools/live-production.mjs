@@ -9,8 +9,19 @@ const indexMeta=s=>/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(s);
 const noindex=r=>/noindex/i.test(r.robots||'')||indexMeta(r.body||'');
 const exactCanonical=(r,url)=>[...(r.body||'').matchAll(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/gi)].map(x=>x[1]).join('')===url;
 const coreHeaders=r=>r.csp?.includes("script-src 'self'")&&r.csp?.includes("connect-src 'self'")&&r.permissions?.replace(/\s/g,'').includes('microphone=(self)');
+// Cloudflare may encode the email link at the edge; decode only the public contact link value for verification.
+function contactPresent(html){
+ if(html.includes('mailto:'+site.contactEmail))return true;
+ for(const m of html.matchAll(/(?:data-cfemail="|\/cdn-cgi\/l\/email-protection#)([0-9a-f]{4,})/gi)){
+  const hex=m[1];if(hex.length%2)continue;
+  const key=parseInt(hex.slice(0,2),16);let email='';
+  for(let i=2;i<hex.length;i+=2)email+=String.fromCharCode(parseInt(hex.slice(i,i+2),16)^key);
+  if(email===site.contactEmail)return true;
+ }
+ return false;
+}
 const rows=await Promise.all([...eligible,conditional,'/build-info.json','/sitemap.xml','/robots.txt','/__vpt_missing_route_probe__'].map(p=>read(base+p)));
-const result=rows.map((r,i)=>{const p=new URL(r.url).pathname;const html=eligible.includes(p)||p===conditional;return {path:p,status:r.status,location:r.location,error:r.error,cause:r.cause,noindex:noindex(r),canonical:html?exactCanonical(r,r.url):null,brand:html?(r.body||'').includes(site.name):null,contact:p==='/contact/'||p==='/privacy/'?(r.body||'').includes('mailto:'+site.contactEmail):null,security:html?!!coreHeaders(r):null};});
+const result=rows.map((r,i)=>{const p=new URL(r.url).pathname;const html=eligible.includes(p)||p===conditional;return {path:p,status:r.status,location:r.location,error:r.error,cause:r.cause,noindex:noindex(r),canonical:html?exactCanonical(r,r.url):null,brand:html?(r.body||'').includes(site.name):null,contact:p==='/contact/'||p==='/privacy/'?contactPresent(r.body||''):null,security:html?!!coreHeaders(r):null};});
 const get=p=>rows.find(r=>r.url===base+p);
 let buildInfo=null;try{buildInfo=JSON.parse(get('/build-info.json').body)}catch{}
 const urls=[...(get('/sitemap.xml').body||'').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]).sort();
@@ -22,7 +33,7 @@ const redirectChecks=aliases.map(r=>({url:r.url,status:r.status,location:r.locat
 const eligibleOk=result.filter(r=>eligible.includes(r.path)).every(r=>r.status===200&&r.canonical&&r.brand&&r.security&&!r.noindex&&r.contact!==false);
 const conditionalOk=get(conditional).status===200&&noindex(get(conditional));
 const notFoundOk=get('/__vpt_missing_route_probe__').status===404&&noindex(get('/__vpt_missing_route_probe__'));
-const ready=!!(eligibleOk&&conditionalOk&&notFoundOk&&sitemapOk&&robotsOk&&buildInfo?.mode==='production-candidate'&&buildInfo.origin===base&&redirectChecks.every(r=>r.pass));
+const ready=!!(eligibleOk&&conditionalOk&&notFoundOk&&sitemapOk&&robotsOk&&buildInfo?.mode==='production'&&buildInfo.origin===base&&redirectChecks.every(r=>r.pass));
 const report={checked:new Date().toISOString(),origin:base,ready,buildInfo,eligibleOk,conditionalOk,notFoundOk,sitemapOk,robotsOk,redirectChecks,routes:result,scope:'HTTP diagnostics only; no GSC, mail delivery, ranking or physical microphone certification'};
 mkdirSync('live-production-evidence',{recursive:true});writeFileSync('live-production-evidence/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));console.log('PRODUCTION_HTTP_READY='+ready);
 // Diagnostic workflow can run while DNS/configuration is pending. Optional strict mode fails on gaps.

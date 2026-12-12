@@ -1,5 +1,6 @@
 {
   "name": "Vocal Pitch Tools",
   "origin": "https://vocalpitchtools.com",
-  "contactEmail": "contact@vocalpitchtools.com"
+  "contactEmail": "contact@vocalpitchtools.com",
+  "productionIndexing": true
 }

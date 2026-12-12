@@ -16,3 +16,5 @@ See [production release preparation](docs/PRODUCTION-PREPARATION.md). After buil
 Build identity: `/build-info.json` identifies the installed Astro version, build Node version, lock SHA-256, and source commit when available; the live verification checks it alongside asset hashes. It contains no secrets or user data. Preview remains noindex.
 
 Confirmed by owner: https://vocalpitchtools.com, contact@vocalpitchtools.com. For Cloudflare use `npm run build:cloudflare` (output `dist`). The default remains protected. Enable `VOCALPITCHTOOLS_INDEXING=1` only in Production environment on main when authorized; leave unset in preview. See production preparation for verification and redirects.
+
+Current deployment policy (owner confirmed): keep existing Cloudflare `npm run build`, output `dist`, production branch `main`. Committed `config/site.json` productionIndexing selects production on Cloudflare main only. Local and other branch builds remain noindex. No new Cloudflare variable needed. Prior manual switch instructions are superseded.

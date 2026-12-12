@@ -1,4 +1,4 @@
-name: Live preview HTTP verification
+name: Live site HTTP verification
 on:
   workflow_dispatch:
   push:
@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/live-preview.yml'
       - 'tools/live-preview.mjs'
+      - 'tools/cloudflare-build.mjs'
+      - 'tools/release-rehearsal.mjs'
+      - 'config/site.json'
       - 'public/assets/**'
       - 'src/**'
       - 'public/_headers'
