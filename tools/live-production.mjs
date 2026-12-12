@@ -20,6 +20,14 @@ function contactPresent(html){
  }
  return false;
 }
+// Cloudflare Git integration may finish after this push-triggered job starts.
+if(site.productionIndexing){
+ for(let i=0;i<5;i++){
+  const probe=await read(base+'/build-info.json');
+  try{const info=JSON.parse(probe.body);if(info.mode==='production'&&info.origin===base&&(!process.env.GITHUB_SHA||info.commit===process.env.GITHUB_SHA))break;}catch{}
+  if(i<4)await new Promise(resolve=>setTimeout(resolve,15000));
+ }
+}
 const rows=await Promise.all([...eligible,conditional,'/build-info.json','/sitemap.xml','/robots.txt','/__vpt_missing_route_probe__'].map(p=>read(base+p)));
 const result=rows.map((r,i)=>{const p=new URL(r.url).pathname;const html=eligible.includes(p)||p===conditional;return {path:p,status:r.status,location:r.location,error:r.error,cause:r.cause,noindex:noindex(r),canonical:html?exactCanonical(r,r.url):null,brand:html?(r.body||'').includes(site.name):null,contact:p==='/contact/'||p==='/privacy/'?contactPresent(r.body||''):null,security:html?!!coreHeaders(r):null};});
 const get=p=>rows.find(r=>r.url===base+p);
@@ -33,8 +41,10 @@ const redirectChecks=aliases.map(r=>({url:r.url,status:r.status,location:r.locat
 const eligibleOk=result.filter(r=>eligible.includes(r.path)).every(r=>r.status===200&&r.canonical&&r.brand&&r.security&&!r.noindex&&r.contact!==false);
 const conditionalOk=get(conditional).status===200&&noindex(get(conditional));
 const notFoundOk=get('/__vpt_missing_route_probe__').status===404&&noindex(get('/__vpt_missing_route_probe__'));
-const ready=!!(eligibleOk&&conditionalOk&&notFoundOk&&sitemapOk&&robotsOk&&buildInfo?.mode==='production'&&buildInfo.origin===base&&redirectChecks.every(r=>r.pass));
-const report={checked:new Date().toISOString(),origin:base,ready,buildInfo,eligibleOk,conditionalOk,notFoundOk,sitemapOk,robotsOk,redirectChecks,routes:result,scope:'HTTP diagnostics only; no GSC, mail delivery, ranking or physical microphone certification'};
-mkdirSync('live-production-evidence',{recursive:true});writeFileSync('live-production-evidence/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));console.log('PRODUCTION_HTTP_READY='+ready);
+const apexReady=!!(eligibleOk&&conditionalOk&&notFoundOk&&sitemapOk&&robotsOk&&buildInfo?.mode==='production'&&buildInfo.origin===base);
+const aliasesReady=redirectChecks.every(r=>r.pass);
+const ready=apexReady&&aliasesReady;
+const report={checked:new Date().toISOString(),origin:base,ready,apexReady,aliasesReady,buildInfo,eligibleOk,conditionalOk,notFoundOk,sitemapOk,robotsOk,redirectChecks,routes:result,scope:'HTTP diagnostics only; no GSC, mail delivery, ranking or physical microphone certification'};
+mkdirSync('live-production-evidence',{recursive:true});writeFileSync('live-production-evidence/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));console.log('PRODUCTION_APEX_READY='+apexReady);console.log('PRODUCTION_ALIASES_READY='+aliasesReady);console.log('PRODUCTION_HTTP_READY='+ready);
 // Diagnostic workflow can run while DNS/configuration is pending. Optional strict mode fails on gaps.
 if(process.argv.includes('--strict')&&!ready)process.exitCode=1;
