@@ -52,7 +52,7 @@ export const pages = [
       ],
       [
         "Is audio uploaded?",
-        "This preview processes audio in your browser and includes no advertising or upload service."
+        "Audio is processed in your browser. This version includes no advertising or audio upload service."
       ]
     ],
     "sectionIds": [
@@ -365,9 +365,9 @@ export const pages = [
 export const support = [
   {
     "slug": "about",
-    "h1": "About Voice Observatory",
+    "h1": "About Vocal Pitch Tools",
     "desc": "An independent browser-local toolset for single-note pitch and vocal analysis.",
-    "body": "Voice Observatory is a collection of free musical measurement and practice tools. The project is in a pre-release verification state. No account or paid API is required."
+    "body": "Vocal Pitch Tools is a collection of free musical measurement and practice tools. No account or paid API is required."
   },
   {
     "slug": "methodology",
@@ -378,14 +378,14 @@ export const support = [
   {
     "slug": "privacy",
     "h1": "Privacy",
-    "desc": "How this preview handles microphone audio and local data.",
-    "body": "Microphone access is requested only after a user action. Audio and files are analyzed on your device; this preview contains no advertising, analytics or audio upload endpoint. Explicitly saved session measurements remain in browser storage until deleted. Optional audio recordings remain in memory unless you download them. Use Discard recording or Reset to clear the in-page recording; downloaded files are not removed. Hosting providers may process ordinary request logs. Clearing browser data removes local session data."
+    "desc": "How Vocal Pitch Tools handles microphone audio and local data.",
+    "body": "Microphone access is requested only after a user action. Audio and files are analyzed on your device; this ad-free version contains no advertising, analytics or audio upload endpoint. Explicitly saved session measurements remain in browser storage until deleted. Optional audio recordings remain in memory unless you download them. Use Discard recording or Reset to clear the in-page recording; downloaded files are not removed. Hosting providers may process ordinary request logs. Clearing browser data removes local session data. If you choose to contact us by email, your message and email address may be processed to respond to your request. Do not send private audio or sensitive information."
   },
   {
     "slug": "terms",
     "h1": "Terms of use",
     "desc": "Limitations and responsible use of the measurement tools.",
-    "body": "Use the tools for educational and musical purposes. They are not medical instruments, calibrated sound-level meters or comprehensive singing assessments. Do not force your voice. Results depend on the input and device. The preview is provided without a guarantee of accuracy or availability."
+    "body": "Use the tools for educational and musical purposes. They are not medical instruments, calibrated sound-level meters or comprehensive singing assessments. Do not force your voice. Results depend on the input and device. The tools are provided without a guarantee of accuracy or availability."
   },
   {
     "slug": "help",
@@ -396,7 +396,7 @@ export const support = [
   {
     "slug": "contact",
     "h1": "Contact and feedback",
-    "desc": "Report reproducible issues with the preview.",
-    "body": "Report a technical issue through the repository issue tracker. Include the browser, device, steps and expected result. Do not include private recordings or sensitive information. A dedicated support email has not yet been configured."
+    "desc": "Contact Vocal Pitch Tools or report reproducible technical issues.",
+    "body": "Report a technical issue through the repository issue tracker. Include the browser, device, steps and expected result. Do not include private recordings or sensitive information. For support or privacy questions, use the contact email below."
   }
 ];

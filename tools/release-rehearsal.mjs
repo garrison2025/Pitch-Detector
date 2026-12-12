@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdirSync,writeFileSync,readdirSync,cpSync,renameSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const sha=x=>createHash('sha256').update(x).digest('hex');
+const site=JSON.parse(readFileSync('config/site.json','utf8'));
 const args=process.argv.slice(2);
 const prepare=args[0]==='--prepare';
 assert.ok(args.length===0||(prepare&&args.length===2),'Usage: node tools/release-rehearsal.mjs [--prepare https://confirmed-custom-domain]');
@@ -11,6 +12,8 @@ if(prepare){
  const u=new URL(origin);
  assert.equal(u.origin,origin,'Use an exact HTTPS origin without path, query, credentials or trailing slash');
  assert.equal(u.protocol,'https:');
+ assert.equal(origin,site.origin,'Use the configured custom domain');
+ assert.equal(u.port,'');
  assert.ok(/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*$/.test(u.hostname),'Custom DNS hostname required');
  assert.ok(!/(?:^|\.)(?:pages\.dev|workers\.dev|localhost|invalid|test|example|local|example\.com|example\.net|example\.org)$/.test(u.hostname),'Preview/reserved origin forbidden');
  assert.ok(!existsSync('dist-production')&&!existsSync('dist-production.tmp'),'Remove or archive previous local candidate explicitly');
@@ -25,14 +28,6 @@ const discovered=['/',...readdirSync('dist',{withFileTypes:true}).filter(e=>e.is
 assert.deepEqual(discovered.sort(),routes.slice().sort(),'route inventory changed; reconcile release contract');
 const headers=readFileSync('dist/_headers','utf8'),robots=readFileSync('dist/robots.txt','utf8');
 assert.ok(headers.includes('X-Robots-Tag: noindex, follow'));assert.ok(!existsSync('dist/sitemap.xml'));
-// Prepare neutral launch wording only for the current ad-free configuration.
-// These substitutions are rehearsal evidence, not published policy or approval.
-const supportCopy={
- '/about/':[['The project is in a pre-release verification state. ','']],
- '/privacy/':[['How this preview handles microphone audio and local data.','How Voice Observatory handles microphone audio and local data.'],['this preview contains no advertising, analytics or audio upload endpoint','this ad-free configuration contains no advertising, analytics or audio upload endpoint']],
- '/terms/':[['The preview is provided without a guarantee of accuracy or availability.','The tools are provided without a guarantee of accuracy or availability.']],
- '/contact/':[['Report reproducible issues with the preview.','Report reproducible issues with Voice Observatory.']]
-};
 const supportCopyChecks=[];
 const results=[],canonicalSeen=new Set();
 for(const route of routes){
@@ -43,7 +38,7 @@ for(const route of routes){
  let candidate=html.replace(/<meta name="robots" content="noindex, follow"[^>]*>/, '<meta name="robots" content="'+(eligible?'index, follow':'noindex, follow')+'">')
    .replace('</head>','<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'"></head>');
  const commonCopy=[['<span class="preview-label">PREVIEW</span>','<span class="preview-label">FREE TOOLS</span>'],['Independent preview · single-note analysis','Independent tools · single-note analysis']];
- for(const [before,after] of [...commonCopy,...(supportCopy[route]||[])]){
+ for(const [before,after] of commonCopy){
   assert.ok(candidate.includes(before),route+' launch-copy source changed: '+before);
   candidate=candidate.replaceAll(before,after);
   assert.ok(!candidate.includes(before),route+' stale support wording');
@@ -52,6 +47,9 @@ for(const route of routes){
  assert.equal((candidate.match(/rel="canonical"/g)||[]).length,1);assert.ok(candidate.includes('href="'+canonical+'"'));assert.ok(!canonicalSeen.has(canonical));canonicalSeen.add(canonical);
  assert.equal((candidate.match(/<h1(?:\s|>)/g)||[]).length,1);
  assert.ok(candidate.includes('name="description"'));assert.ok(candidate.includes('content="'+(eligible?'index, follow':'noindex, follow')+'"'));
+ assert.ok(candidate.includes(site.name),route+' brand missing');
+ assert.ok(!candidate.includes('Voice Observatory'),route+' legacy brand');
+ if(route==='/contact/'||route==='/privacy/')assert.ok(candidate.includes('mailto:'+site.contactEmail),route+' contact email missing');
  candidates.set(route,candidate);
  results.push({route,canonical,eligible,decision:eligible?'candidate only; owner and release gates pending':'conditional intent unresolved; exclude',candidateHtmlSha256:sha(candidate)});
 }
@@ -77,6 +75,10 @@ if(prepare){
   writeFileSync(tmp+'/sitemap.xml',sitemap);
   const info=JSON.parse(readFileSync(tmp+'/build-info.json','utf8'));
   writeFileSync(tmp+'/build-info.json',JSON.stringify({...info,mode:'production-candidate',origin},null,2)+'\n');
+  for(const [route,html] of candidates)assert.equal(readFileSync(tmp+route+'index.html','utf8'),html);
+  assert.equal(readFileSync(tmp+'/sitemap.xml','utf8'),sitemap);
+  assert.equal(readFileSync(tmp+'/_headers','utf8'),candidateHeaders);
+  assert.equal(readFileSync(tmp+'/robots.txt','utf8'),candidateRobots);
   renameSync(tmp,out);
  }catch(error){rmSync(tmp,{recursive:true,force:true});throw error;}
  console.log('Isolated production candidate prepared at dist-production; not deployed or approved. Verify custom host redirects, privacy, identity and actual HTTP behavior before publishing.');

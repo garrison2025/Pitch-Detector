@@ -27,6 +27,8 @@ jobs:
       - run: npm run audit
       - name: Rehearse production SEO without changing preview
         run: node tools/release-rehearsal.mjs
+      - name: Validate isolated candidate for confirmed domain
+        run: node tools/release-rehearsal.mjs --prepare https://vocalpitchtools.com
       - name: Dependency inventory and vulnerability review
         run: node tools/dependency-review.mjs
       - name: Upload release rehearsal evidence
