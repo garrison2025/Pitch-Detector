@@ -66,6 +66,19 @@ try{
   }finally{await c.close()}
  });
  await test('frequency chart and conversion',async()=>{await p.goto(url+'/note-frequency-chart/');await p.locator('#chart-note').selectOption('69');await waitText(p,'note-hz','440.000');await p.locator('#chart-hz').fill('880');await waitText(p,'nearest-note','A5');await p.locator('#octave').selectOption('4');assert.equal(await p.locator('#frequency-rows tr:visible').count(),12);await p.locator('#chart-a4').fill('442');await waitText(p,'note-hz','442.000');const dl=p.waitForEvent('download');await p.locator('#chart-csv').click();assert.ok((await readFile(await (await dl).path(),'utf8')).split('\n').length===13)});
+ await test('range result follows endpoint controls and distinguishes measured from manual selections',async()=>{
+  const c=await browser.newContext({viewport:{width:390,height:844},permissions:['microphone']}),q=await c.newPage();
+  try{
+   for(const width of [320,390,1440]){
+    await q.setViewportSize({width,height:844});await q.goto(url+'/vocal-range-test/');
+    assert.ok(await q.evaluate(()=>{const controls=document.getElementById('range-workflow'),result=document.getElementById('range-results'),instrument=document.getElementById('instrument'),refs=document.getElementById('voice-type-reference');return !!(controls.compareDocumentPosition(result)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(result.compareDocumentPosition(instrument)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(instrument.compareDocumentPosition(refs)&Node.DOCUMENT_POSITION_FOLLOWING)&&document.documentElement.scrollWidth<=innerWidth+2}));
+    await waitText(q,'range-origin','Manual selection');await q.locator('#low-note').selectOption('60');await waitText(q,'range-span','12');assert.equal(await q.locator('#range-keyboard .selected').count(),13);
+    await q.locator('#range-results').scrollIntoViewIfNeeded();await q.screenshot({path:resolve(out,'range-profile-'+width+'.png'),fullPage:false});
+   }
+   await q.locator('#quick-start').click();await waitText(q,'current-note','A4');await q.waitForTimeout(650);await q.locator('#capture-low').click();await waitText(q,'range-origin','One microphone-estimated endpoint');await waitText(q,'range-span','3');
+   await q.locator('#capture-high').click();await waitText(q,'range-origin','Two microphone-estimated endpoints');await q.locator('#stop').click();await q.locator('#clear-range').click();await waitText(q,'range-origin','Manual selection');
+  }finally{await c.close()}
+ });
  await test('manual range, fake microphone capture and independent endpoint',async()=>{await p.goto(url+'/vocal-range-test/');await p.locator('#low-note').selectOption('48');await p.locator('#high-note').selectOption('72');await waitText(p,'range-span','24');await p.locator('#start').click();await waitText(p,'status','Listening');await waitText(p,'current-note','A4');await p.waitForTimeout(600);await p.locator('#capture-low').click();await waitText(p,'range-status','Captured low endpoint A4');assert.equal(await p.locator('#high-note').inputValue(),'72');assert.equal(await p.locator('#range-span').innerText(),'3');await p.locator('#stop').click();await waitText(p,'status','Stopped')});
  await test('voice frequency statistics on virtual audio device',async()=>{await p.goto(url+'/voice-hz-test/');await p.locator('#start').click();await waitText(p,'current-note','A4');await p.waitForFunction(()=>{const n=parseFloat(document.getElementById('median').textContent);return n>430&&n<450});await p.locator('#stop').click()});
  await test('local WAV file analysis and PNG export',async()=>{await p.goto(url+'/voice-pitch-analyzer/');await p.locator('#audio-file').setInputFiles(fixture);await waitText(p,'status','File analysis finished');await waitText(p,'current-note','A4');const dl=p.waitForEvent('download');await p.locator('#png').click();const d=await dl;assert.ok((await readFile(await d.path())).subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))});

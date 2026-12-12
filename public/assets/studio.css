@@ -86,3 +86,15 @@ main p a:hover,main li a:hover{text-decoration-thickness:.14em}
 .chart-table-heading{margin-top:24px!important}
 .chart-filters{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px}
 @media(max-width:620px){.chart-converter{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chart-converter label:first-child{grid-column:1/-1}.chart-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.chart-results .metric strong{font-size:19px}.chart-results .metric:first-child strong,.chart-results .metric:nth-child(2) strong{font-size:24px}.chart-results .metric small{font-size:11px}}
+
+/* Vocal range: endpoint controls, result and highlighted keyboard form the primary workflow. */
+.workspace .range-profile{margin:0;background:linear-gradient(145deg,#203339,#19252b 70%);border-color:#526b70}
+.range-origin{font-size:13px;color:var(--amber);margin:0 0 12px;font-weight:650}
+.range-origin[data-measured="2"]{color:var(--mint)}
+.range-profile .range-result{margin:12px 0;gap:10px}
+.range-profile .range-result>strong{font-size:clamp(42px,6vw,68px);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.range-profile #range-hz-summary{font-size:14px;overflow-wrap:anywhere}
+.range-profile .range-keyboard{padding-bottom:10px;margin:10px 0 14px}
+.range-profile .range-result-actions{gap:8px}
+.range-references #voice-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+@media(max-width:620px){.range-profile .range-result>strong{font-size:48px}.range-profile .range-result-actions>*{flex:1 1 140px}.range-references #voice-types{grid-template-columns:1fr}.range-profile .range-result{flex-wrap:wrap}}
