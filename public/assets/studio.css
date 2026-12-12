@@ -98,3 +98,22 @@ main p a:hover,main li a:hover{text-decoration-thickness:.14em}
 .range-profile .range-result-actions{gap:8px}
 .range-references #voice-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
 @media(max-width:620px){.range-profile .range-result>strong{font-size:48px}.range-profile .range-result-actions>*{flex:1 1 140px}.range-references #voice-types{grid-template-columns:1fr}.range-profile .range-result{flex-wrap:wrap}}
+
+/* Distinct task-first layouts for voice reading, file capture, and singing practice. */
+.workspace #voice-statistics{margin:0;border-color:#526b70}
+.voice-reading-result{padding:12px 14px;border:1px solid #526b70;border-radius:9px;background:#10191e;margin:12px 0}
+.voice-reading-result p{margin:5px 0 0;color:var(--fg);overflow-wrap:anywhere}
+.voice-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.voice-metrics .metric:first-child strong{font-size:clamp(30px,5vw,48px);color:var(--mint)}
+.voice-metrics .metric:nth-child(8) strong{color:var(--mint)}
+#voice-statistics #histogram{height:210px}
+.file-action-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.file-action-groups>div{min-width:0;border:1px solid var(--line);border-radius:9px;padding:12px;background:#10191e}
+.file-action-groups h3{font-size:15px;margin:0 0 10px}
+.record-actions button{flex:1 1 130px}
+.practice-target-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#10191e;border:1px solid #526b70;border-radius:10px;padding:12px 16px;margin:12px 0}
+.practice-target-card strong{display:block;color:var(--mint);font-size:clamp(36px,5vw,58px);line-height:1.12;font-variant-numeric:tabular-nums}
+.practice-target-card>span{color:var(--fg);font-size:22px;font-variant-numeric:tabular-nums}
+.practice-primary-actions button{flex:1 1 140px}
+.practice-secondary-actions{margin:8px 0}
+@media(max-width:620px){.voice-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.file-action-groups{grid-template-columns:1fr;gap:8px}.file-action-groups>div{padding:9px}.record-actions button{font-size:12px;padding:7px}.practice-target-card{padding:10px 12px}.practice-target-card>span{font-size:19px}.practice-secondary-actions button{font-size:12px;padding:7px}}
