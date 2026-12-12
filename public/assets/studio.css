@@ -48,3 +48,30 @@ main p a,main li a{ text-decoration:underline;text-underline-offset:.18em;text-d
 main p a:hover,main li a:hover{text-decoration-thickness:.14em}
 /* The viewport scroll container is the document root, not body in standards mode. */
 @media(max-width:620px){html:has(body:is([data-capture="mic"],[data-capture="demo"],[data-capture="file"],[data-capture="requesting"],[data-capture="paused"])){scroll-padding-bottom:165px}}
+
+/* First-view refinement based on actual 1440/390 browser captures, not a mockup. */
+#instrument[data-view=quick] .reading .tiny-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){
+ body[data-tool] main{padding-top:16px}
+ body[data-tool] .intro{margin-bottom:12px}
+ body[data-tool] .intro h1{font-size:clamp(28px,8vw,34px);margin:5px 0 8px;line-height:1.08}
+ body[data-tool] .intro p{font-size:14px;line-height:1.42;margin-bottom:8px}
+ body[data-tool] .privacy-mark{font-size:10px;margin-top:4px}
+ body[data-tool] .privacy-mark br{display:none}
+ body[data-tool] .privacy-mark span::before{content:" · "}
+ .task-flow{flex-wrap:nowrap;max-width:100%;min-width:0;scroll-padding-inline:4px}
+ .task-flow a{flex-shrink:0;white-space:nowrap}
+ body[data-tool=detector] .detector-view{gap:8px;padding:10px 12px}
+ body[data-tool=detector] .detector-view h2{font-size:18px}
+ body[data-tool=detector] .detector-view p{font-size:12px;margin:2px 0 0}
+ body[data-tool=detector] .detector-view .inline{gap:6px}
+ body[data-tool=detector] .detector-view button{font-size:13px;padding:6px}
+ #instrument[data-view=quick] .reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;text-align:left;gap:7px 12px;padding:13px 14px}
+ #instrument[data-view=quick] .reading>*{grid-column:1/-1}
+ #instrument[data-view=quick] .reading>.reading-label{grid-row:1}
+ #instrument[data-view=quick] .reading>.note-readout{grid-column:1;grid-row:2;font-size:clamp(48px,14vw,66px);justify-self:start}
+ #instrument[data-view=quick] .reading>.hz-readout{grid-column:2;grid-row:2;text-align:right;justify-self:end;font-size:clamp(18px,5.4vw,24px)}
+ #instrument[data-view=quick] .reading .intonation,#instrument[data-view=quick] .reading .meter,#instrument[data-view=quick] .reading .tiny-stats{width:100%}
+ #instrument[data-view=quick] .reading #copy{justify-self:stretch}
+ #instrument[data-view=quick] .reading .inline{justify-content:flex-start}
+}
