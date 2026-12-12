@@ -11,4 +11,15 @@ const usable=!!totals&&!data.error&&['info','low','moderate','high','critical'].
 const status=!usable?'UNVERIFIED':totals.high+totals.critical>0?'BLOCKED_HIGH_CRITICAL':'NO_HIGH_CRITICAL_REPORTED';
 writeFileSync('release-evidence/dependency-audit.json',JSON.stringify({status,checked:new Date().toISOString(),exitCode:audit.status,error:audit.error?.message||null,audit:data,stderr:(audit.stderr||'').slice(0,10000)},null,2));
 console.log('DEPENDENCY_AUDIT '+JSON.stringify({status,packages:inventory.length,missingLicenseField:inventory.filter(p=>!p.license).length,totals:totals||null}));
+// Keep package-level evidence visible in ordinary CI logs, without downloading an archive.
+// npm reports affected packages, including transitive/meta-vulnerabilities; these are not necessarily distinct advisories.
+if(usable){
+ const findings=Object.entries(data.vulnerabilities||{}).map(([name,v])=>({
+  name,severity:v.severity,direct:!!v.isDirect,range:v.range,
+  installed:(v.nodes||[]).map(path=>({path,version:lock.packages?.[path]?.version||null,devOnly:lock.packages?.[path]?.dev===true})),
+  via:(v.via||[]).map(x=>typeof x==='string'?{dependency:x}:{id:x.source,title:x.title,url:x.url,range:x.range,severity:x.severity}),
+  fixAvailable:v.fixAvailable
+ }));
+ console.log('DEPENDENCY_FINDINGS '+JSON.stringify(findings));
+}
 if(status!=='NO_HIGH_CRITICAL_REPORTED')process.exitCode=1;
