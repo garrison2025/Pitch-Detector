@@ -14,12 +14,17 @@ function run(branch,expected){
   assert.equal(info.origin,site.origin);
   assert.ok(read('dist/index.html').includes('rel="canonical" href="'+site.origin+'/"'));
   assert.ok(!read('dist/index.html').includes('content="noindex, follow"'));
-  assert.equal((read('dist/sitemap.xml').match(/<loc>/g)||[]).length,11);
-  assert.ok(!read('dist/sitemap.xml').includes('/pitch-matching-test/'));
-  assert.ok(read('dist/pitch-matching-test/index.html').includes('content="noindex, follow"'));
+  assert.equal((read('dist/sitemap.xml').match(/<loc>/g)||[]).length,12);
+  assert.ok(read('dist/sitemap.xml').includes(site.origin+'/pitch-matching-test/'));
+  assert.ok(read('dist/pitch-matching-test/index.html').includes('content="index, follow"'));
+  assert.ok(!read('dist/pitch-matching-test/index.html').includes('content="noindex, follow"'));
+  assert.ok(!read('dist/_headers').includes('/pitch-matching-test'));
+  assert.ok(read('dist/404.html').includes('content="noindex"'));
+  assert.ok(read('dist/_headers').includes('/404.html\n  X-Robots-Tag: noindex, follow'));
   assert.ok(!/^  X-Robots-Tag: noindex, follow/m.test(read('dist/_headers').split('\n\n')[0]));
  }else{
   assert.ok(read('dist/index.html').includes('content="noindex, follow"'));
+  assert.ok(read('dist/pitch-matching-test/index.html').includes('content="noindex, follow"'));
   assert.ok(!existsSync('dist/sitemap.xml'));
   assert.ok(read('dist/_headers').includes('X-Robots-Tag: noindex, follow'));
  }

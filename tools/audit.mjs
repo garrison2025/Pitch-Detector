@@ -37,7 +37,7 @@ for(const [route,html] of htmlByRoute){
 const practice=htmlByRoute.get('/pitch-matching-test/');
 assert.ok(practice.includes('id="guide-match-target"')&&practice.includes('id="practice"'));
 assert.ok(!existsSync('dist/sitemap.xml'));
-console.log('SEO_INTENT_AUDIT '+JSON.stringify({uniqueDescriptions:descSeen.size,uniqueH1:h1Seen.size,toolTitles:Object.keys(primaryTitles).length,fragmentLinks,conditionalPractice:true,previewProtected:true}));
+console.log('SEO_INTENT_AUDIT '+JSON.stringify({uniqueDescriptions:descSeen.size,uniqueH1:h1Seen.size,toolTitles:Object.keys(primaryTitles).length,fragmentLinks,previewPracticeProtected:true,previewProtected:true}));
 
 // V1.6 task ownership: static presence and visible-language checks, not SERP or functional test claims.
 const enhancementContract=[
@@ -180,4 +180,4 @@ let enhancementControls=0;
 for(const item of enhancementContract){const html=htmlByRoute.get(item.route);assert.ok(html,item.route);for(const id of item.controls){assert.ok(html.includes('id="'+id+'"'),item.id+' '+item.route+' missing '+id);enhancementControls++;}assert.ok(html.toLowerCase().includes(item.phrase.toLowerCase()),item.id+' missing task explanation '+item.phrase);}
 assert.equal(new Set(enhancementContract.map(x=>x.id)).size,11);
 assert.ok(htmlByRoute.get('/pitch-matching-test/').includes('content="noindex, follow"'));
-console.log('V16_TASK_AUDIT '+JSON.stringify({featureGroups:11,taskRouteChecks:enhancementContract.length,controlChecks:enhancementControls,conditionalPractice:true,scope:'static presence only'}));
+console.log('V16_TASK_AUDIT '+JSON.stringify({featureGroups:11,taskRouteChecks:enhancementContract.length,controlChecks:enhancementControls,previewPracticeProtected:true,scope:'static presence only'}));
