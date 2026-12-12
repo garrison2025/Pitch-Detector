@@ -5,3 +5,6 @@ dist/
 browser-evidence/
 
 release-evidence/
+
+dist-production/
+dist-production.tmp/
