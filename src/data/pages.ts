@@ -279,7 +279,7 @@ export const pages = [
       ],
       [
         "Can I analyze an audio file?",
-        "Yes, within the displayed size and duration limits, for formats your browser decodes."
+        "Yes, within the displayed size and duration limits, for formats whose duration your browser can read and whose audio it can decode."
       ],
       [
         "How are gaps handled?",
